@@ -116,3 +116,16 @@
 | **Captura** | `CHAKRA-01-FX02.png` (pendiente) |
 | **Evaluación** | Filamentos orgánicos, anillo alrededor del símbolo, coherente con iluminación — OK director |
 | **Decisión** | **Aceptar** — puerta abierta para FX-03 partículas |
+
+---
+
+## CHAKRA-01-FX-03 — Partículas (SkSL)
+
+| Campo | Valor |
+|--------|--------|
+| **Objetivo** | Motas orbitales y chispas ligeras; sin coste React por partícula |
+| **Código** | `muladharaParticles.sksl.ts`, `ParticleLayer`, `useMuladharaParticleUniforms` |
+| **Orden capas** | Tras `EmissiveArtworkLayer`, antes de `HighlightLayer` |
+| **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
+| **Evaluación** | — |
+| **Decisión** | **Pendiente** |

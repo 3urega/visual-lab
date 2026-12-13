@@ -13,6 +13,7 @@ import { ParticleLayer } from '../fx/layers/ParticleLayer';
 import { PlasmaLayer } from '../fx/layers/PlasmaLayer';
 import { computeArtworkLayout } from '../fx/muladharaArtworkLayout';
 import { useMuladharaEnergyAnimation } from '../hooks/useMuladharaEnergyAnimation';
+import { useMuladharaParticleUniforms } from '../hooks/useMuladharaParticleUniforms';
 import { useMuladharaPlasmaUniforms } from '../hooks/useMuladharaPlasmaUniforms';
 import type { ChakraYantrasParams } from '../types';
 
@@ -35,6 +36,17 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
     overallAnimationSpeed: parameters.overallAnimationSpeed,
     energyPulseSpeed: parameters.energyPulseSpeed,
     paused: parameters.paused,
+  });
+
+  const particleUniforms = useMuladharaParticleUniforms({
+    width,
+    height,
+    layout,
+    particleDensity: parameters.particleDensity,
+    particleSpeed: parameters.particleSpeed,
+    overallAnimationSpeed: parameters.overallAnimationSpeed,
+    paused: parameters.paused,
+    breath: phases.breath,
   });
 
   const plasmaUniforms = useMuladharaPlasmaUniforms({
@@ -79,7 +91,6 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
         plasmaIntensity={parameters.plasmaIntensity}
         uniforms={plasmaUniforms}
       />
-      <ParticleLayer particleDensity={parameters.particleDensity} />
       <EmissiveArtworkLayer
         image={artwork}
         layout={layout}
@@ -87,6 +98,12 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
         bloomIntensity={parameters.bloomIntensity}
         breath={phases.breath}
         coreFlicker={phases.coreFlicker}
+      />
+      <ParticleLayer
+        width={width}
+        height={height}
+        particleDensity={parameters.particleDensity}
+        uniforms={particleUniforms}
       />
       <HighlightLayer
         layout={layout}

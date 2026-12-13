@@ -1,6 +1,6 @@
 import type { ChakraYantrasParams } from '../types';
 
-/** Valores FX compartidos; plasma/partículas en 0 hasta FX-02/03. */
+/** Valores FX compartidos (FX-02 plasma + FX-03 partículas). */
 export const fx01Defaults: Pick<
   ChakraYantrasParams,
   | 'artworkScale'
@@ -24,8 +24,8 @@ export const fx01Defaults: Pick<
   bloomIntensity: 18,
   plasmaIntensity: 0.52,
   plasmaSpeed: 0.42,
-  particleDensity: 0,
-  particleSpeed: 0,
+  particleDensity: 0.4,
+  particleSpeed: 0.34,
   energyPulseSpeed: 0.18,
   overallAnimationSpeed: 0.35,
   geometryOnly: false,
