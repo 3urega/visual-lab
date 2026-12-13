@@ -16,7 +16,8 @@ Desarrollar yantras de chakra con acabado luminoso y vivo, listos para integrars
 1. **ILD — concepto:** comparar `assets/chakra-yantras/concepts/` (A/B/C, aislado prioritario).
 2. **Selección humana** — puerta antes de vectorizar o Skia definitivo.
 3. **Preparación:** SVG, raster HD o híbrido según resultado y rendimiento.
-4. **Integración:** Skia para luz/efectos/animación; geometría vectorial solo donde aporte valor.
+4. **FX definitivo (lab):** `energy-fx` + `muladharaDefinitiveParameters` — ver [`DEFINITIVE-FX.md`](./DEFINITIVE-FX.md).
+5. **Integración Camino:** extraer núcleo FX; geometría ILD/GVD no es fuente de producto.
 
 ## Fuera de alcance (ahora)
 

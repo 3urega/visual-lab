@@ -4,15 +4,15 @@ Actualizado: 2026-12-13
 
 ## Siguiente
 
-- [ ] **FX-03** — evaluar en dispositivo y decidir aceptar / iterar (ver `FX-03.md`).
+- [ ] Captura `assets/chakra-yantras/screenshots/CHAKRA-01-definitive.png` (preset / reload default).
+- [ ] `npm run android` + PerformanceHud en dispositivo real.
 
 ## Hecho
 
-- [x] FX-01 iluminación — **aceptado**
-- [x] FX-02 plasma — **aceptado**
-- [x] FX-03 partículas — **implementado** (shader + presets)
+- [x] Look **definitivo** — `muladharaDefinitiveParameters` + `DEFINITIVE-FX.md`
+- [x] FX-01 / FX-02 / FX-03 — aceptados
 - [x] Maestro C2 + `muladhara-keyed.png`
 
 ## No hacer sin decisión
 
-- [ ] Vectorización · integración Camino.
+- [ ] Vectorización · integración Camino · otros 6 chakras.

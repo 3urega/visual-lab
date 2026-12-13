@@ -27,10 +27,14 @@ export function CoreRadianceLayer({
   const half = layout.size / 2;
   const coreR = half * ENERGY_RING_RADIUS.core;
 
-  const pulse = useDerivedValue(
-    () => 0.72 + breath.value * 0.28 + coreIntensity * 0.35,
+  /** Núcleo: 0 → mitad del pico anterior; va ligado al breath del aura. */
+  const coreGlow = useDerivedValue(
+    () =>
+      breath.value * 0.5 * (0.72 + 0.28 + coreIntensity * 0.35),
   );
-  const outerPulse = useDerivedValue(() => 0.35 * auraIntensity + breath.value * 0.12);
+  const outerPulse = useDerivedValue(
+    () => 0.26 * auraIntensity + breath.value * 0.22 * auraIntensity,
+  );
 
   const blurTight = Math.max(6, bloomIntensity * 0.28);
   const blurWide = Math.max(10, bloomIntensity * 0.55);
@@ -51,7 +55,7 @@ export function CoreRadianceLayer({
         <Blur blur={blurWide} />
       </Circle>
 
-      <Circle cx={layout.cx} cy={layout.cy} r={coreR * 5} opacity={pulse}>
+      <Circle cx={layout.cx} cy={layout.cy} r={coreR * 5} opacity={coreGlow}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
           r={coreR * 5}
@@ -61,7 +65,7 @@ export function CoreRadianceLayer({
         <Blur blur={blurWide * 0.9} />
       </Circle>
 
-      <Circle cx={layout.cx} cy={layout.cy} r={coreR * 2.2} opacity={pulse}>
+      <Circle cx={layout.cx} cy={layout.cy} r={coreR * 2.2} opacity={coreGlow}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
           r={coreR * 2.2}

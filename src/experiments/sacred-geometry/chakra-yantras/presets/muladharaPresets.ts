@@ -2,26 +2,11 @@ import type { BuiltinPreset } from '@/core/presets';
 
 import type { ChakraYantrasParams } from '../types';
 
-import { fx01Defaults } from './fx01Base';
+import { muladharaDefinitiveParameters } from './muladharaDefinitive';
 
+/** Default al recargar = look definitivo (ver `DEFINITIVE-FX.md`). */
 export const muladharaBaseParameters: ChakraYantrasParams = {
-  chakraId: 'muladhara',
-  geometrySource: 'energy-fx',
-  artConcept: 'c2',
-  artAssetKind: 'isolated',
-  svgCompareSet: 'c-refine',
-  svgVariant: 'c1',
-  svgPreviewScale: 1,
-  showReferenceOverlay: false,
-  referenceMode: 'seven-lineup',
-  referenceOpacity: 0.48,
-  geometryScale: 0.96,
-  petalLength: 0.26,
-  squareSize: 0.18,
-  ringThickness: 0.042,
-  primaryColor: '#c41e3a',
-  goldColor: '#f0c878',
-  ...fx01Defaults,
+  ...muladharaDefinitiveParameters,
 };
 
 const fxBase = {
@@ -32,6 +17,12 @@ const fxBase = {
 };
 
 export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
+  {
+    id: 'muladhara-definitive',
+    name: 'Muladhara — definitivo',
+    description: 'Look de producto (mismo que al abrir / recargar el experimento).',
+    parameters: { ...muladharaDefinitiveParameters },
+  },
   {
     id: 'fx01-calm',
     name: 'FX-01 — Calm',

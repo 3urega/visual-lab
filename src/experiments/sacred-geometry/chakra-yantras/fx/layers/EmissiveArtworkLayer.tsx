@@ -37,9 +37,7 @@ export function EmissiveArtworkLayer({
   const haloStrength = useDerivedValue(
     () => 0.42 + breath.value * 0.18 + coreIntensity * 0.25 + coreFlicker.value * 0.12,
   );
-  const surfaceGleam = useDerivedValue(
-    () => 0.08 + breath.value * 0.06 + coreFlicker.value * 0.14,
-  );
+  const surfaceGleam = useDerivedValue(() => breath.value * 0.14);
 
   const b1 = Math.max(4, bloomIntensity * 0.32);
   const b2 = Math.max(8, bloomIntensity * 0.58);

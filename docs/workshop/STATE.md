@@ -5,14 +5,17 @@
 | Campo | Valor |
 |--------|--------|
 | **Experimento** | CHAKRA-01 Muladhara |
-| **Fase** | **FX-03** — partículas (implementado, en evaluación) |
-| **Última decisión** | **FX-02 plasma aceptado** |
+| **Fase** | **Integración** (puerta abierta; look FX congelado) |
+| **Última decisión** | **Look definitivo** = default al recargar (`DEFINITIVE-FX.md`) |
 
 ## Cerrado
 
+- ILD2 maestro C2 + `muladhara-keyed.png`
 - FX-01 iluminación — aceptado
-- FX-02 plasma — aceptado
+- FX-02 plasma — aceptado (refinado evaporación + constante)
+- FX-03 partículas — aceptado
+- Look definitivo lab — `muladharaDefinitiveParameters`
 
 ## Siguiente
 
-Probar FX-03 en web/Android (`particleDensity` / `particleSpeed`); captura `CHAKRA-01-FX03.png`; decisión aceptar/iterar.
+Captura opcional `CHAKRA-01-definitive.png`; validación Android; extracción a Camino cuando toque (`INTEGRATION.md`).

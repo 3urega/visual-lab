@@ -128,4 +128,4 @@
 | **Orden capas** | Tras `EmissiveArtworkLayer`, antes de `HighlightLayer` |
 | **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
 | **Evaluación** | Ronda 1: órbita lenta + chisporroteo. Ronda 2: más glints, trayectorias menos predecibles, intensidad por mota. |
-| **Decisión** | **Pendiente** |
+| **Decisión** | **Aceptar** — incluido en look definitivo (`DEFINITIVE-FX.md`) |

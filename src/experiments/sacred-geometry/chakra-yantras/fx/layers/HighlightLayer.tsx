@@ -54,8 +54,7 @@ export function HighlightLayer({
     () => (0.42 + (1 - ringWave.value) * 0.38) * coreIntensity,
   );
   const coreHotspot = useDerivedValue(
-    () =>
-      (0.55 + breath.value * 0.35 + coreFlicker.value * 0.45) * coreIntensity,
+    () => breath.value * 0.5 * (0.55 + 0.35 + 0.45) * coreIntensity,
   );
   const petalEmber = useDerivedValue(() => 0.22 + breath.value * 0.14);
 

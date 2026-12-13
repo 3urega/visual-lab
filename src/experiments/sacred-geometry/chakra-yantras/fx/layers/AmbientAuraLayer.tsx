@@ -22,13 +22,13 @@ export function AmbientAuraLayer({
   breath,
 }: Props) {
   const outerOpacity = useDerivedValue(
-    () => 0.38 * auraIntensity + breath.value * 0.14 * auraIntensity,
+    () => 0.3 * auraIntensity + breath.value * 0.26 * auraIntensity,
   );
   const midOpacity = useDerivedValue(
-    () => 0.28 * auraIntensity + breath.value * 0.1 * auraIntensity,
+    () => 0.2 * auraIntensity + breath.value * 0.2 * auraIntensity,
   );
   const goldOpacity = useDerivedValue(
-    () => 0.22 * auraIntensity + breath.value * 0.08 * auraIntensity,
+    () => 0.14 * auraIntensity + breath.value * 0.16 * auraIntensity,
   );
 
   const outerR = layout.size * 0.72;

@@ -2,15 +2,13 @@ import type { VisualExperiment } from '@/core/Experiment';
 
 import { ChakraYantrasComponent } from './Component';
 import { chakraYantrasMeta } from './meta';
-import {
-  muladharaBaseParameters,
-  muladharaBuiltinPresets,
-} from './presets/muladharaPresets';
+import { muladharaDefinitiveParameters } from './presets/muladharaDefinitive';
+import { muladharaBuiltinPresets } from './presets/muladharaPresets';
 import type { ChakraYantrasParams } from './types';
 
 export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
   ...chakraYantrasMeta,
-  defaultParameters: muladharaBaseParameters,
+  defaultParameters: muladharaDefinitiveParameters,
   parameterDefinitions: [
     {
       key: 'geometrySource',

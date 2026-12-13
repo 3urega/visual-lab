@@ -14,10 +14,9 @@
 
 ## Archivos a copiar (tras fase Muladhara)
 
-- `src/experiments/sacred-geometry/chakra-yantras/geometry/`
-- `src/experiments/sacred-geometry/chakra-yantras/rendering/`
-- `src/experiments/sacred-geometry/chakra-yantras/effects/`
-- `src/experiments/sacred-geometry/chakra-yantras/hooks/`
+- `fx/`, `rendering/MuladharaEnergyScene.tsx`, `hooks/useMuladhara*.ts`
+- `presets/muladharaDefinitive.ts`, `fxAssets.ts`
+- Archivo lab (no producto): `geometry/`, visor ILD/GVD, `effects/glowLayers.ts` procedural
 - Excluir: parámetros de overlay de referencia si no aplican en producto
 
 ## Assets
@@ -30,7 +29,7 @@
 | Prop | Tipo | Notas |
 |------|------|-------|
 | `chakraId` | `'muladhara' \| …` | Factory cuando existan los 7 |
-| `preset` | string | Mapear desde `builtinPresets` |
+| `preset` | string | Por defecto **`muladhara-definitive`** / `muladharaDefinitiveParameters` |
 | `paused` | boolean | Respiración / pulsación |
 
 ## Android
