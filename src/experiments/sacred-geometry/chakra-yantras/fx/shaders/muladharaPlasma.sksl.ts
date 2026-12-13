@@ -1,4 +1,4 @@
-/** FX-02 — vapor lento (humo que se evapora, sin giro cíclico). */
+/** FX-02 — energía que se evapora hacia afuera (plumas radiales, sin giro cíclico). */
 export const MULADHARA_PLASMA_SKSL = `
 uniform float iTime;
 uniform vec2 iResolution;
@@ -37,45 +37,61 @@ float fbm(vec2 p) {
 vec4 main(vec2 fragCoord) {
   vec2 uv = (fragCoord - iCenter) / max(iArtRadius, 1.0);
   float r = length(uv);
+  float ang = atan(uv.y, uv.x);
 
-  float t = iTime * max(iSpeed, 0.006) * 0.42;
+  float t = iTime * max(iSpeed, 0.006) * 0.48;
+  float outT = t * (0.62 + iTurbulence * 0.48) * 3.0;
 
-  float sway = (fbm(uv * 1.35 + vec2(t * 0.022, 0.0)) - 0.5) * 0.14 * iTurbulence;
-  vec2 drift = vec2(sway, -t * 0.11 - r * 0.028);
-  vec2 p = uv + drift;
-
-  float warp = fbm(p * 2.0 + vec2(t * 0.018, t * 0.014));
-  float riseShear = fbm(vec2(p.x * 1.5 + warp * 0.35, p.y * 2.4 - t * 0.09));
+  float side = (fbm(uv * 1.75 + vec2(outT * 0.028, 0.0)) - 0.5) * 0.22 * iTurbulence;
+  float upBias = smoothstep(-0.35, 0.55, uv.y);
 
   float fil = 0.0;
-  for (int k = 0; k < 4; k++) {
-    float fk = float(k);
-    vec2 q = p * (1.15 + fk * 0.28);
-    q += vec2(fk * 0.85, -t * (0.045 + fk * 0.012));
-    q.x += warp * (0.22 + fk * 0.06);
+  float streaks = 0.0;
 
-    float layer = fbm(q + vec2(riseShear * 0.65, -t * 0.035));
-    float soft = smoothstep(0.48, 0.64, layer) * (1.0 - smoothstep(0.64, 0.82, layer));
-    float wisp = soft * (0.26 - fk * 0.05);
-    fil += wisp;
+  for (int k = 0; k < 5; k++) {
+    float fk = float(k);
+    float rScale = 2.55 + fk * 0.52;
+    float rFlow = r * rScale - outT * (0.2 + fk * 0.055);
+    float aCoord = ang * (1.35 + fk * 0.26) + side * (1.15 + fk * 0.28);
+
+    vec2 samp = vec2(aCoord, rFlow + fk * 0.35);
+    float n = fbm(samp + vec2(fk * 1.9, outT * 0.03));
+    float nAhead = fbm(samp + vec2(0.0, 0.16 + fk * 0.02));
+
+    float wisp = smoothstep(0.4, 0.55, n) * (1.0 - smoothstep(0.55, 0.8, n));
+    float streak = smoothstep(0.015, 0.2, n - nAhead) * wisp;
+
+    fil += wisp * (0.27 - fk * 0.038);
+    streaks += streak * (0.34 - fk * 0.048);
   }
 
-  float ring = smoothstep(0.18, 0.3, r) * (1.0 - smoothstep(0.66, 0.96, r));
-  float lift = 0.68 + 0.32 * smoothstep(-0.25, 0.62, uv.y);
-  float breathe = 0.86 + 0.14 * riseShear;
+  float emit = fil + streaks * 1.75;
 
-  fil *= ring * lift * breathe;
-  fil *= smoothstep(0.0, 0.11, r);
+  float innerSource = smoothstep(0.15, 0.27, r) * (1.0 - smoothstep(0.27, 0.4, r));
+  float tendril = fbm(vec2(ang * 3.2 + side, r * 4.8 - outT * 0.38));
+  emit += innerSource * smoothstep(0.42, 0.72, tendril) * 0.42;
+
+  float escapeBand = smoothstep(0.3, 0.55, r) * (1.0 - smoothstep(0.72, 1.0, r));
+  emit *= 0.38 + escapeBand * (0.92 + fil * 0.55);
+  emit *= 0.72 + upBias * 0.28;
+
+  float outerFade = 1.0 - smoothstep(0.62, 0.98, r);
+  emit *= outerFade;
+  emit *= smoothstep(0.06, 0.15, r);
 
   vec3 crimson = vec3(0.92, 0.14, 0.12);
   vec3 amber = vec3(1.0, 0.45, 0.12);
   vec3 gold = vec3(1.0, 0.78, 0.32);
-  float heat = clamp(fil * 1.25 + riseShear * 0.18, 0.0, 1.0);
-  vec3 col = mix(crimson, amber, smoothstep(0.12, 0.62, heat));
-  col = mix(col, gold, smoothstep(0.5, 0.92, heat) * 0.65);
+  vec3 paleMist = vec3(1.0, 0.62, 0.28);
 
-  float alpha = fil * iIntensity * (0.5 + warp * 0.28);
-  alpha *= smoothstep(0.0, 0.12, r);
+  float heat = clamp(emit * 1.35, 0.0, 1.0);
+  float radialTint = mix(heat, heat * 0.82, smoothstep(0.38, 0.9, r));
+  vec3 col = mix(crimson, amber, smoothstep(0.1, 0.58, radialTint));
+  col = mix(col, gold, smoothstep(0.45, 0.88, radialTint) * 0.72);
+  col = mix(col, paleMist, smoothstep(0.55, 0.95, r) * emit * 0.45);
+
+  float alpha = emit * iIntensity * (0.62 + outerFade * 0.22);
+  alpha *= smoothstep(0.0, 0.1, r);
 
   return vec4(col * alpha, alpha);
 }

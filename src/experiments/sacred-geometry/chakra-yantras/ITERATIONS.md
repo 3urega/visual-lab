@@ -114,7 +114,7 @@
 | **Objetivo** | Filamentos orgánicos rojo/naranja/dorado alrededor del yantra, sin tapar la ilustración |
 | **Código** | `muladharaPlasma.sksl.ts`, `PlasmaLayer`, `useMuladharaPlasmaUniforms` |
 | **Captura** | `CHAKRA-01-FX02.png` (pendiente) |
-| **Evaluación** | Filamentos orgánicos, anillo alrededor del símbolo, coherente con iluminación — OK director. **Ronda 2:** Radiant — giro cíclico molesto → vapor ascendente lento (shader cartesiano, sin `sin(ángulo)`). |
+| **Evaluación** | Filamentos orgánicos — OK director. **Ronda 2:** sin giro cíclico, vapor lento. **Ronda 3:** más espectacular — plumas que evaporan **hacia afuera** (advección radial + estrías). |
 | **Decisión** | **Aceptar** (base) — movimiento refinado 2026-12-13, pendiente re-OK si hace falta |
 
 ---
@@ -127,5 +127,5 @@
 | **Código** | `muladharaParticles.sksl.ts`, `ParticleLayer`, `useMuladharaParticleUniforms` |
 | **Orden capas** | Tras `EmissiveArtworkLayer`, antes de `HighlightLayer` |
 | **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
-| **Evaluación** | Ronda 1: más órbita lenta + chisporroteo sutil (shader) |
+| **Evaluación** | Ronda 1: órbita lenta + chisporroteo. Ronda 2: más glints, trayectorias menos predecibles, intensidad por mota. |
 | **Decisión** | **Pendiente** |

@@ -1,4 +1,4 @@
-/** FX-03 — motas orbitales lentas + chisporroteo sutil (SkSL). */
+/** FX-03 — motas lentas, trayectorias irregulares, destellos visibles (SkSL). */
 export const MULADHARA_PARTICLES_SKSL = `
 uniform float iTime;
 uniform vec2 iResolution;
@@ -17,12 +17,28 @@ float cracklePop(float t, float fi, float h1) {
   float u = t * rate + fi * 2.17;
   float slot = floor(u);
   float f = fract(u);
-  float gate = step(0.78, hash21(vec2(slot, fi + 19.4)));
-  float attack = smoothstep(0.0, 0.06, f);
-  float decay = 1.0 - smoothstep(0.05, 0.28, f);
+  float gate = step(0.62, hash21(vec2(slot, fi + 19.4)));
+  float attack = smoothstep(0.0, 0.07, f);
+  float decay = 1.0 - smoothstep(0.05, 0.3, f);
   float spike = attack * decay * gate;
-  spike *= 0.45 + 0.55 * hash21(vec2(slot + 3.1, fi * 1.33));
+  spike *= 0.5 + 0.5 * hash21(vec2(slot + 3.1, fi * 1.33));
   return spike;
+}
+
+float glintShimmer(float t, float fi, float h1) {
+  float rate = 0.95 + h1 * 1.25;
+  float u = t * rate + fi * 1.47;
+  float slot = floor(u);
+  float f = fract(u);
+  float gate = step(0.38, hash21(vec2(slot, fi + 41.2)));
+  float attack = smoothstep(0.0, 0.09, f);
+  float decay = 1.0 - smoothstep(0.07, 0.38, f);
+  return attack * decay * gate * (0.45 + 0.55 * hash21(vec2(slot + 1.7, fi)));
+}
+
+float wander(float fi, float t, float rate) {
+  float slot = floor(t * rate + fi * 0.31);
+  return hash21(vec2(fi * 1.57 + slot * 0.41, fi + slot * 1.13));
 }
 
 vec4 main(vec2 fragCoord) {
@@ -39,56 +55,79 @@ vec4 main(vec2 fragCoord) {
   float t = iTime;
   float spd = max(iSpeed, 0.015) * (0.55 + iBreath * 0.18);
 
-  for (int i = 0; i < 32; i++) {
+  for (int i = 0; i < 40; i++) {
     float fi = float(i);
     float h1 = hash21(vec2(fi * 1.73, 4.2));
     float h2 = hash21(vec2(fi * 2.41, 9.7));
     float h3 = hash21(vec2(fi * 3.07, 1.1));
+    float h4 = hash21(vec2(fi * 0.67, 14.8));
 
-    float spawn = step(h3, 0.22 + iDensity * 0.78);
+    float spawn = step(h3, 0.26 + iDensity * 0.74);
     if (spawn < 0.5) {
       continue;
     }
 
-    float isCrackle = step(0.9, h2);
+    float isCrackle = step(0.86, h2);
+    float isGlint = (1.0 - isCrackle) * step(0.52, h4);
 
-    float orbitR = mix(0.22, 0.74, h1);
-    orbitR += sin(t * 0.28 + fi * 0.55) * 0.018;
+    float orbitR = mix(0.2, 0.74, h1);
+    orbitR += (wander(fi, t, 0.11 + h2 * 0.07) - 0.5) * 0.1;
+    orbitR += sin(t * 0.19 + fi * 0.67 + h2 * 4.9) * 0.022;
+
+    float localMask = smoothstep(0.08, 0.16, orbitR) * (1.0 - smoothstep(0.76, 0.96, orbitR));
 
     float dir = h2 > 0.5 ? 1.0 : -1.0;
-    float omega = (0.06 + h1 * 0.16) * dir;
-    float ang = h2 * 6.28318 + t * spd * omega * 1.15;
-    ang += sin(t * 0.45 + fi * 0.9) * 0.035;
+    float omega = (0.035 + h1 * 0.14) * dir * (0.65 + h3 * 1.05);
+    float ang = h2 * 6.28318 + t * spd * omega * 1.1;
+    ang += (wander(fi + 7.0, t, 0.09 + h1 * 0.06) - 0.5) * 2.1;
+    ang += sin(t * (0.27 + h1 * 0.41) + fi * 1.45) * (0.08 + h3 * 0.14);
 
-    vec2 pos = iCenter + vec2(cos(ang), sin(ang)) * orbitR * artR;
-    float pr = length(pos - iCenter) / artR;
-    float localMask = smoothstep(0.1, 0.18, pr) * (1.0 - smoothstep(0.75, 0.95, pr));
+    vec2 jitter = vec2(
+      (wander(fi + 22.0, t, 0.13 + h2 * 0.05) - 0.5) * 0.11,
+      (wander(fi + 33.0, t, 0.1 + h1 * 0.04) - 0.5) * 0.1
+    );
+    jitter.y -= t * spd * 0.03 * (0.25 + h1 * 0.55);
+
+    vec2 pos = iCenter + vec2(cos(ang), sin(ang)) * orbitR * artR + jitter * artR;
 
     float d = length(fragCoord - pos);
-    float baseSize = mix(1.0, 3.2, h1) * (0.92 + 0.12 * iBreath);
-    float size = baseSize * mix(1.0, 0.52, isCrackle);
+    float baseSize = mix(1.0, 3.0, h1) * (0.92 + 0.12 * iBreath);
+    float size = baseSize;
+    size *= mix(1.0, 0.62, isCrackle);
+    size = max(size * mix(1.0, 0.78, isGlint), mix(1.15, 1.55, isGlint));
 
     float core = smoothstep(size, 0.0, d);
-    float halo = smoothstep(size * 3.5, 0.0, d) * mix(0.18, 0.28, isCrackle);
+    float halo = smoothstep(size * 3.8, 0.0, d) * mix(0.18, 0.42, max(isCrackle, isGlint));
 
-    float driftGlow = 0.72 + 0.28 * sin(t * (0.55 + h1 * 0.9) + fi * 1.1);
+    float lumBase = 0.35 + 0.65 * hash21(vec2(fi, 11.7));
+    float lumWalk = 0.68 + 0.32 * wander(fi + 5.0, t, 0.055 + h1 * 0.045);
+    float intensity = lumBase * lumWalk;
+    intensity = mix(intensity, max(intensity, 0.72), isGlint);
+
+    float driftGlow = 0.68 + 0.32 * sin(t * (0.42 + h1 * 0.75) + fi * 1.05);
     float crackle = cracklePop(t, fi, h1);
-    float twinkle = mix(driftGlow, 0.08 + crackle * 0.92, isCrackle);
+    float shimmer = glintShimmer(t, fi + 60.0, h1);
+
+    float twinkle = driftGlow;
+    twinkle = mix(twinkle, 0.12 + crackle * 0.92, isCrackle);
+    twinkle = mix(twinkle, driftGlow * (0.62 + shimmer * 1.05), isGlint);
 
     vec3 crimson = vec3(1.0, 0.38, 0.18);
     vec3 gold = vec3(1.0, 0.84, 0.42);
-    vec3 warmGlint = vec3(1.0, 0.9, 0.68);
-    vec3 col = mix(crimson, gold, smoothstep(0.25, 0.85, h1));
-    col = mix(col, warmGlint, isCrackle * crackle);
+    vec3 warmGlint = vec3(1.0, 0.94, 0.76);
+    vec3 col = mix(crimson, gold, smoothstep(0.2, 0.88, h1));
+    float glintMix = min(1.0, max(isCrackle * crackle, isGlint * shimmer * 1.1));
+    col = mix(col, warmGlint, glintMix);
 
-    float a = (core + halo) * twinkle * localMask * region * (0.32 + 0.68 * iDensity);
-    a *= mix(1.0, 0.75 + crackle * 0.45, isCrackle);
+    float a = (core + halo) * twinkle * intensity * localMask * region * (0.34 + 0.66 * iDensity);
+    a *= mix(1.0, 0.75 + crackle * 0.65, isCrackle);
+    a *= mix(1.0, 1.45 + lumBase * 0.35, isGlint);
 
     premul += col * a;
     alphaSum += a;
   }
 
-  alphaSum = min(alphaSum, 0.78);
+  alphaSum = min(alphaSum, 0.88);
   return vec4(premul, alphaSum);
 }
 `;
