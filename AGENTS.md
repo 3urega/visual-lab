@@ -1,3 +1,43 @@
+# Visual Lab — agentes
+
+## Android First (obligatorio)
+
+Antes de experimentos nuevos o librerías:
+
+1. Leer [`docs/PORTABILITY-POLICY.md`](docs/PORTABILITY-POLICY.md)
+2. Clasificar en `meta.ts`: `portability`, `primaryStack`
+3. Mantener [`docs/PORTABILITY-REGISTER.md`](docs/PORTABILITY-REGISTER.md)
+4. Añadir `INTEGRATION.md` en la carpeta del experimento
+
+Web (`npm run web`) es desarrollo; **no** sustituye `npm run android` en dispositivo real.
+
+## Extracción a Camino
+
+[`docs/INTEGRATING-INTO-CAMINO.md`](docs/INTEGRATING-INTO-CAMINO.md) — copiar núcleo del experimento, no la galería ni el inspector.
+
+Funcionar en Visual Lab **no garantiza** Camino: reconciliar `package.json` con `camino/apps/mobile`.
+
+## Comandos
+
+```bash
+npm install
+npm run typecheck
+npm run android   # validación portable
+npm run web       # iteración rápida
+```
+
+## Añadir experimento
+
+[`docs/ADDING_AN_EXPERIMENT.md`](docs/ADDING_AN_EXPERIMENT.md)
+
+## Stack alineado (referencia)
+
+Expo ~58, RN 0.88, Skia 2.14, Reanimated 4.7 — ver [`README.md`](README.md).
+
+---
+
+Below: Expo SDK generic notes (from template).
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data
@@ -28,11 +68,6 @@ Run lint and typecheck before declaring any task done.
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
