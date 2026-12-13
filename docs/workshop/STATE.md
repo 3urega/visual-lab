@@ -5,13 +5,14 @@
 | Campo | Valor |
 |--------|--------|
 | **Experimento** | CHAKRA-01 Muladhara |
-| **Fase** | **FX-02** — plasma SkSL activo |
-| **Última decisión** | Sistema siete chakras documentado; FX-01 implementado en lab |
+| **Fase** | **FX-03** — partículas (puerta abierta) |
+| **Última decisión** | **FX-02 plasma aceptado** |
 
-## Iteración activa
+## Cerrado
 
-**CHAKRA-01-FX-01** — presets Calm / Awakening / Radiant · Fuente **FX — energía cinematográfica**.
+- FX-01 iluminación — aceptado
+- FX-02 plasma — aceptado
 
 ## Siguiente
 
-Revisión FX-02 + captura `CHAKRA-01-FX02.png` → puerta FX-03 partículas.
+Implementar FX-03 partículas bajo petición; captura opcional `CHAKRA-01-FX02.png`.

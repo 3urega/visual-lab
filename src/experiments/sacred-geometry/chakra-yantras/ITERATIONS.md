@@ -103,7 +103,7 @@
 | **No hacer** | Plasma, partículas, vectorización |
 | **Captura** | `assets/chakra-yantras/screenshots/CHAKRA-01-FX01.png` (pendiente dispositivo / usuario) |
 | **Rendimiento** | Revisar PerformanceHud en Android físico (`npm run android`); web = iteración visual |
-| **Decisión** | **Revisar** — iluminación mejorada; plasma en FX-02 |
+| **Decisión** | **Aceptar** — iluminación FX-01 validada en lab |
 
 ---
 
@@ -114,4 +114,5 @@
 | **Objetivo** | Filamentos orgánicos rojo/naranja/dorado alrededor del yantra, sin tapar la ilustración |
 | **Código** | `muladharaPlasma.sksl.ts`, `PlasmaLayer`, `useMuladharaPlasmaUniforms` |
 | **Captura** | `CHAKRA-01-FX02.png` (pendiente) |
-| **Decisión** | **Revisar** — pendiente OK antes de FX-03 |
+| **Evaluación** | Filamentos orgánicos, anillo alrededor del símbolo, coherente con iluminación — OK director |
+| **Decisión** | **Aceptar** — puerta abierta para FX-03 partículas |

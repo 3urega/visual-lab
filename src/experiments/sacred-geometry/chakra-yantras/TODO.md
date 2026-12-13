@@ -2,17 +2,16 @@
 
 Actualizado: 2026-12-13
 
-## Ahora (FX-02)
+## Siguiente (cuando pidáis)
 
-- [ ] Probar **FX-01 — Awakening** con plasma (`plasmaIntensity` ~0.58) en Android.
-- [ ] Ajustar `plasmaSpeed` / `plasmaIntensity` si domina o se apaga.
-- [ ] Captura `screenshots/CHAKRA-01-FX02.png`.
+- [ ] **FX-03** — partículas (motas, chispas, órbita; eficiente en Skia).
 
 ## Hecho
 
-- [x] FX-01 escena + capas + presets Calm/Awakening/Radiant.
-- [x] `muladhara-keyed.png` sin tocar JPG maestro.
+- [x] FX-01 iluminación — **aceptado**
+- [x] FX-02 plasma — **aceptado**
+- [x] Maestro C2 + `muladhara-keyed.png`
 
-## No hacer sin OK
+## No hacer sin decisión
 
-- [ ] FX-03 partículas · vectorización.
+- [ ] Vectorización · integración Camino.
