@@ -27,10 +27,11 @@ const MULADHARA_AMBIENT: Partial<Record<ArtConceptId, ImageSourcePropType>> = {
   c: require('../../../../assets/chakra-yantras/concepts/muladhara-concept-c-ambient.jpg'),
 };
 
-const SVADHISTHANA: Record<'emblem' | 'retouched', ImageSourcePropType> = {
-  emblem: require('../../../../assets/chakra-yantras/concepts/svadhisthana-emblem-source.png'),
-  retouched: require('../../../../assets/chakra-yantras/concepts/svadhisthana-concept-retouched.png'),
-};
+/** Fuente cliente (damero grabado, sin alpha) — no usar en render; ver `KEYING.md`. */
+const SVADHISTHANA_EMBLEM_SOURCE = require('../../../../assets/chakra-yantras/concepts/svadhisthana-emblem-source.png');
+
+/** Matte real para lab / FX (`npm run key:svadhisthana`). */
+const SVADHISTHANA_KEYED = require('../../../../assets/chakra-yantras/final/svadhisthana-keyed.png');
 
 export const MULADHARA_ART_CONCEPT_IDS: ArtConceptId[] = ['a', 'b', 'c'];
 
@@ -42,10 +43,10 @@ export function getArtConceptImage(
   kind: ArtAssetKind,
 ): ImageSourcePropType {
   if (chakraId === 'svadhisthana') {
-    if (concept === 'emblem') {
-      return SVADHISTHANA.emblem;
+    if (kind === 'isolated') {
+      return SVADHISTHANA_KEYED;
     }
-    return SVADHISTHANA.retouched;
+    return concept === 'emblem' ? SVADHISTHANA_EMBLEM_SOURCE : SVADHISTHANA_KEYED;
   }
 
   if (kind === 'isolated') {

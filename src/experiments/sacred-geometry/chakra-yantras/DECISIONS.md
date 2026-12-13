@@ -70,6 +70,8 @@ Formato: **aceptada** | **revisable** | **descartada** — con fecha y motivo br
 | 2026-12-13 | CHAKRA-02 maestro + keyed aceptados (interino) | Aceptada | `svadhisthanaDefinitiveParameters` |
 | 2026-12-13 | FX multi-chakra compartido (`ChakraEnergyScene`, `chakraEnergyLighting`) | Aceptada | Un solo punto para brillo del centro |
 | 2026-12-13 | CHAKRA-02 paridad FX-01–03 (plasma/partículas + perfil 6 pétalos) | Aceptada | `chakraArtworkLayout`, presets `svadhisthana-fx-*` |
+| 2026-12-13 | Keyed con fondo transparente (estándar 7 chakras) | Aceptada | `KEYING.md`; `key-muladhara` + decontaminación bordes |
+| 2026-12-13 | Svadhisthana — damero del PNG cliente no es alpha | Aceptada | `isFakeCheckerboardBackground`; lab usa `svadhisthana-keyed.png` |
 
 ## Descartadas (objetivo artístico Muladhara)
 

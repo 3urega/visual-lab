@@ -2,9 +2,16 @@
  * Matte suave: elimina damero y negro puro del emblema fuente.
  * Salida: assets/chakra-yantras/final/svadhisthana-keyed.png
  */
-import sharp from 'sharp';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import sharp from 'sharp';
+
+import {
+  decontaminateFromBlack,
+  isFakeCheckerboardBackground,
+  writeRgbaPixel,
+} from './lib/chakraKeyAlpha.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const input = path.join(
@@ -26,17 +33,17 @@ for (let i = 0; i < w * h; i++) {
   const sat = max - min;
   const lum = (r + g + b) / 3;
 
-  const neutralGray = sat < 22 && lum > 95 && lum < 235;
   const nearBlack = lum < 10;
   let a = 255;
 
-  if (neutralGray || nearBlack) {
+  if (isFakeCheckerboardBackground(sat, lum) || nearBlack) {
     a = 0;
   } else if (lum < 28) {
-    a = Math.min(255, Math.max(0, (lum - 6) * 14));
+    a = Math.min(255, Math.max(0, Math.round((lum - 6) * 14)));
   }
 
-  data[o + 3] = a;
+  const [nr, ng, nb, na] = decontaminateFromBlack(r, g, b, a);
+  writeRgbaPixel(data, o, nr, ng, nb, na);
 }
 
 await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toFile(output);

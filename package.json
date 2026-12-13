@@ -40,6 +40,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "key:muladhara": "node scripts/key-muladhara-master.mjs",
+    "key:svadhisthana": "node scripts/key-svadhisthana-emblem.mjs",
     "setup:skia-web": "setup-skia-web"
   },
   "private": true
