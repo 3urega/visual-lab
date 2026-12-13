@@ -1,4 +1,4 @@
-import { LinearGradient, Rect, vec } from '@shopify/react-native-skia';
+import { Blur, Circle, LinearGradient, Rect, RadialGradient, vec } from '@shopify/react-native-skia';
 
 type Props = {
   width: number;
@@ -6,22 +6,36 @@ type Props = {
 };
 
 export function BackgroundLayer({ width, height }: Props) {
+  const cx = width / 2;
+  const cy = height / 2;
+  const vignetteR = Math.max(width, height) * 0.72;
+
   return (
     <>
       <Rect x={0} y={0} width={width} height={height}>
         <LinearGradient
           start={vec(width * 0.5, 0)}
           end={vec(width * 0.5, height)}
-          colors={['#0c0608', '#140a0c', '#08040a']}
+          colors={['#0a0508', '#12080c', '#08040a']}
         />
       </Rect>
-      <Rect x={0} y={0} width={width} height={height} opacity={0.55}>
-        <LinearGradient
-          start={vec(0, height * 0.5)}
-          end={vec(width, height * 0.5)}
-          colors={['#1a0808', '#120608', '#1a0808']}
+      <Circle cx={cx} cy={cy} r={vignetteR} opacity={0.42}>
+        <RadialGradient
+          c={vec(cx, cy)}
+          r={vignetteR}
+          colors={['#00000000', '#000000cc']}
+          positions={[0.35, 1]}
         />
-      </Rect>
+      </Circle>
+      <Circle cx={cx} cy={cy} r={Math.min(width, height) * 0.45} opacity={0.18}>
+        <RadialGradient
+          c={vec(cx, cy)}
+          r={Math.min(width, height) * 0.45}
+          colors={['#3a1018', '#00000000']}
+          positions={[0, 1]}
+        />
+        <Blur blur={24} />
+      </Circle>
     </>
   );
 }

@@ -41,36 +41,47 @@ export function HighlightLayer({
   const innerR = half * ENERGY_RING_RADIUS.inner;
   const coreR = half * ENERGY_RING_RADIUS.core;
 
-  const outerStrokeOpacity = useDerivedValue(
-    () => (0.35 + ringWave.value * 0.45) * coreIntensity,
+  const ringGlowOuter = useDerivedValue(
+    () => (0.25 + ringWave.value * 0.35) * coreIntensity,
   );
-  const innerStrokeOpacity = useDerivedValue(
-    () => (0.28 + (1 - ringWave.value) * 0.4) * coreIntensity,
+  const ringGlowInner = useDerivedValue(
+    () => (0.2 + (1 - ringWave.value) * 0.32) * coreIntensity,
   );
-  const coreGlowOpacity = useDerivedValue(
-    () => (0.45 + breath.value * 0.35 + coreFlicker.value * 0.25) * coreIntensity,
+  const ringLineOuter = useDerivedValue(
+    () => (0.5 + ringWave.value * 0.4) * coreIntensity,
   );
+  const ringLineInner = useDerivedValue(
+    () => (0.42 + (1 - ringWave.value) * 0.38) * coreIntensity,
+  );
+  const coreHotspot = useDerivedValue(
+    () =>
+      (0.55 + breath.value * 0.35 + coreFlicker.value * 0.45) * coreIntensity,
+  );
+  const petalEmber = useDerivedValue(() => 0.22 + breath.value * 0.14);
 
-  const petalOpacity = useDerivedValue(() => 0.12 + breath.value * 0.1);
-  const coreHotspotOpacity = useDerivedValue(
-    () => 0.35 * coreIntensity + coreFlicker.value * 0.4,
-  );
-  const blurCore = Math.max(2, bloomIntensity * 0.22);
-  const blurPetal = Math.max(2, bloomIntensity * 0.12);
+  const blurRing = Math.max(3, bloomIntensity * 0.2);
+  const blurCore = Math.max(4, bloomIntensity * 0.26);
+  const sw = Math.max(1.5, layout.size * 0.005);
 
   return (
     <Group>
-      <Circle
-        cx={layout.cx}
-        cy={layout.cy}
-        r={coreR * 2.8}
-        opacity={coreGlowOpacity}>
+      <Circle cx={layout.cx} cy={layout.cy} r={outerR} opacity={ringGlowOuter}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
-          r={coreR * 2.8}
-          colors={[`${goldColor}aa`, `${primaryColor}22`, 'transparent']}
+          r={outerR * 1.08}
+          colors={[`${goldColor}cc`, '#ff904030', '#00000000']}
+          positions={[0.82, 0.92, 1]}
         />
-        <Blur blur={blurCore} />
+        <Blur blur={blurRing * 1.4} />
+      </Circle>
+      <Circle cx={layout.cx} cy={layout.cy} r={innerR} opacity={ringGlowInner}>
+        <RadialGradient
+          c={vec(layout.cx, layout.cy)}
+          r={innerR * 1.1}
+          colors={['#ffe8b0bb', `${goldColor}55`, 'transparent']}
+          positions={[0.75, 0.9, 1]}
+        />
+        <Blur blur={blurRing} />
       </Circle>
 
       <Circle
@@ -78,46 +89,53 @@ export function HighlightLayer({
         cy={layout.cy}
         r={outerR}
         style="stroke"
-        strokeWidth={Math.max(1, layout.size * 0.004)}
-        color={goldColor}
-        opacity={outerStrokeOpacity}
+        strokeWidth={sw}
+        color="#fff0c8"
+        opacity={ringLineOuter}
       />
       <Circle
         cx={layout.cx}
         cy={layout.cy}
         r={innerR}
         style="stroke"
-        strokeWidth={Math.max(1, layout.size * 0.003)}
+        strokeWidth={sw * 0.85}
         color={goldColor}
-        opacity={innerStrokeOpacity}
+        opacity={ringLineInner}
       />
 
       {CARDINALS.map((c, i) => {
         const px = layout.cx + c.dx * half * PETAL_HIGHLIGHT_RADIUS;
         const py = layout.cy + c.dy * half * PETAL_HIGHLIGHT_RADIUS;
         return (
-          <Circle key={i} cx={px} cy={py} r={layout.size * 0.07} opacity={petalOpacity}>
-            <RadialGradient
-              c={vec(px, py)}
-              r={layout.size * 0.07}
-              colors={[`${primaryColor}55`, 'transparent']}
-            />
-            <Blur blur={blurPetal} />
-          </Circle>
+          <Group key={i}>
+            <Circle cx={px} cy={py} r={layout.size * 0.1} opacity={petalEmber}>
+              <RadialGradient
+                c={vec(px, py)}
+                r={layout.size * 0.1}
+                colors={['#ff8a5088', `${primaryColor}44`, 'transparent']}
+                positions={[0, 0.55, 1]}
+              />
+              <Blur blur={blurRing * 1.1} />
+            </Circle>
+            <Circle cx={px} cy={py} r={layout.size * 0.045} opacity={petalEmber}>
+              <RadialGradient
+                c={vec(px, py)}
+                r={layout.size * 0.05}
+                colors={['#ffd8a060', 'transparent']}
+              />
+            </Circle>
+          </Group>
         );
       })}
 
-      <Circle
-        cx={layout.cx}
-        cy={layout.cy}
-        r={coreR * 0.85}
-        opacity={coreHotspotOpacity}>
+      <Circle cx={layout.cx} cy={layout.cy} r={coreR * 0.35} opacity={coreHotspot}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
-          r={coreR}
-          colors={['#fff4d088', `${goldColor}44`, 'transparent']}
+          r={coreR * 0.4}
+          colors={['#ffffff', '#fff0a0cc', '#ff8c0050', 'transparent']}
+          positions={[0, 0.25, 0.55, 1]}
         />
-        <Blur blur={blurCore * 0.65} />
+        <Blur blur={blurCore * 0.5} />
       </Circle>
     </Group>
   );

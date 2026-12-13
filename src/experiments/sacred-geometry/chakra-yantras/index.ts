@@ -149,7 +149,7 @@ export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
       label: 'Bloom intensity',
       type: 'number',
       min: 0,
-      max: 28,
+      max: 32,
       step: 1,
     },
     {

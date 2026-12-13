@@ -19,9 +19,9 @@ export const fx01Defaults: Pick<
   | 'breathSpeed'
 > = {
   artworkScale: 0.88,
-  auraIntensity: 0.55,
-  coreIntensity: 0.62,
-  bloomIntensity: 14,
+  auraIntensity: 0.68,
+  coreIntensity: 0.82,
+  bloomIntensity: 18,
   plasmaIntensity: 0,
   plasmaSpeed: 0,
   particleDensity: 0,

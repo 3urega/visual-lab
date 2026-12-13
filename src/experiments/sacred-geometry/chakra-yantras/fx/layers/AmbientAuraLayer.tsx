@@ -22,37 +22,51 @@ export function AmbientAuraLayer({
   breath,
 }: Props) {
   const outerOpacity = useDerivedValue(
-    () => 0.22 * auraIntensity + breath.value * 0.08 * auraIntensity,
+    () => 0.38 * auraIntensity + breath.value * 0.14 * auraIntensity,
+  );
+  const midOpacity = useDerivedValue(
+    () => 0.28 * auraIntensity + breath.value * 0.1 * auraIntensity,
   );
   const goldOpacity = useDerivedValue(
-    () => 0.14 * auraIntensity + breath.value * 0.05 * auraIntensity,
+    () => 0.22 * auraIntensity + breath.value * 0.08 * auraIntensity,
   );
 
-  const outerR = layout.size * 0.62;
-  const midR = layout.size * 0.48;
-  const blur = Math.max(4, bloomIntensity * 0.35);
+  const outerR = layout.size * 0.72;
+  const midR = layout.size * 0.54;
+  const innerR = layout.size * 0.38;
+  const blurOuter = Math.max(8, bloomIntensity * 0.5);
+  const blurMid = Math.max(6, bloomIntensity * 0.38);
 
   return (
     <Group>
-      <Circle
-        cx={layout.cx}
-        cy={layout.cy}
-        r={outerR}
-        opacity={outerOpacity}>
+      <Circle cx={layout.cx} cy={layout.cy} r={outerR} opacity={outerOpacity}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
           r={outerR}
-          colors={[`${primaryColor}99`, `${primaryColor}00`]}
+          colors={[primaryColor, '#5a0a1280', '#00000000']}
+          positions={[0.08, 0.45, 1]}
         />
-        <Blur blur={blur * 1.2} />
+        <Blur blur={blurOuter} />
       </Circle>
-      <Circle cx={layout.cx} cy={layout.cy} r={midR} opacity={goldOpacity}>
+
+      <Circle cx={layout.cx} cy={layout.cy} r={midR} opacity={midOpacity}>
         <RadialGradient
           c={vec(layout.cx, layout.cy)}
           r={midR}
-          colors={[`${goldColor}66`, 'transparent']}
+          colors={['#ff5a3a90', primaryColor, '#00000000']}
+          positions={[0, 0.4, 1]}
         />
-        <Blur blur={blur} />
+        <Blur blur={blurMid} />
+      </Circle>
+
+      <Circle cx={layout.cx} cy={layout.cy} r={innerR} opacity={goldOpacity}>
+        <RadialGradient
+          c={vec(layout.cx, layout.cy)}
+          r={innerR}
+          colors={[goldColor, '#ffb04030', 'transparent']}
+          positions={[0.05, 0.5, 1]}
+        />
+        <Blur blur={blurMid * 0.85} />
       </Circle>
     </Group>
   );

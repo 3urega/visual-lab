@@ -6,7 +6,8 @@ import { useCanvasKitReady } from '@/core/skia/canvasKitReady';
 import { MULADHARA_MASTER_KEYED } from '../fxAssets';
 import { AmbientAuraLayer } from '../fx/layers/AmbientAuraLayer';
 import { BackgroundLayer } from '../fx/layers/BackgroundLayer';
-import { ChakraArtworkLayer } from '../fx/layers/ChakraArtworkLayer';
+import { CoreRadianceLayer } from '../fx/layers/CoreRadianceLayer';
+import { EmissiveArtworkLayer } from '../fx/layers/EmissiveArtworkLayer';
 import { HighlightLayer } from '../fx/layers/HighlightLayer';
 import { ParticleLayer } from '../fx/layers/ParticleLayer';
 import { PlasmaLayer } from '../fx/layers/PlasmaLayer';
@@ -50,9 +51,25 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
         goldColor={parameters.goldColor}
         breath={phases.breath}
       />
+      <CoreRadianceLayer
+        layout={layout}
+        coreIntensity={parameters.coreIntensity}
+        bloomIntensity={parameters.bloomIntensity}
+        auraIntensity={parameters.auraIntensity}
+        primaryColor={parameters.primaryColor}
+        goldColor={parameters.goldColor}
+        breath={phases.breath}
+      />
       <PlasmaLayer plasmaIntensity={parameters.plasmaIntensity} />
       <ParticleLayer particleDensity={parameters.particleDensity} />
-      <ChakraArtworkLayer image={artwork} layout={layout} />
+      <EmissiveArtworkLayer
+        image={artwork}
+        layout={layout}
+        coreIntensity={parameters.coreIntensity}
+        bloomIntensity={parameters.bloomIntensity}
+        breath={phases.breath}
+        coreFlicker={phases.coreFlicker}
+      />
       <HighlightLayer
         layout={layout}
         coreIntensity={parameters.coreIntensity}
