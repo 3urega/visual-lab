@@ -43,6 +43,8 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
       bloomIntensity: 14,
       energyPulseSpeed: 0.12,
       overallAnimationSpeed: 0.22,
+      plasmaIntensity: 0.34,
+      plasmaSpeed: 0.28,
     },
   },
   {
@@ -56,6 +58,8 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
       bloomIntensity: 18,
       energyPulseSpeed: 0.22,
       overallAnimationSpeed: 0.38,
+      plasmaIntensity: 0.58,
+      plasmaSpeed: 0.46,
     },
   },
   {
@@ -69,6 +73,8 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
       bloomIntensity: 22,
       energyPulseSpeed: 0.28,
       overallAnimationSpeed: 0.45,
+      plasmaIntensity: 0.78,
+      plasmaSpeed: 0.55,
     },
   },
   {

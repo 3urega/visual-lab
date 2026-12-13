@@ -2,11 +2,11 @@
 
 Actualizado: 2026-12-13
 
-## Ahora (FX-01)
+## Ahora (FX-02)
 
-- [ ] Probar preset **FX-01 — Awakening** en **Android real** (`npm run android`); mirar PerformanceHud.
-- [ ] Captura `assets/chakra-yantras/screenshots/CHAKRA-01-FX01.png`.
-- [ ] Revisar bordes del keyed PNG sobre fondo `#120608`; ajustar KEYING si hace falta.
+- [ ] Probar **FX-01 — Awakening** con plasma (`plasmaIntensity` ~0.58) en Android.
+- [ ] Ajustar `plasmaSpeed` / `plasmaIntensity` si domina o se apaga.
+- [ ] Captura `screenshots/CHAKRA-01-FX02.png`.
 
 ## Hecho
 
@@ -15,4 +15,4 @@ Actualizado: 2026-12-13
 
 ## No hacer sin OK
 
-- [ ] FX-02 plasma · FX-03 partículas · vectorización.
+- [ ] FX-03 partículas · vectorización.

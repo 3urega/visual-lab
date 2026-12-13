@@ -13,6 +13,7 @@ import { ParticleLayer } from '../fx/layers/ParticleLayer';
 import { PlasmaLayer } from '../fx/layers/PlasmaLayer';
 import { computeArtworkLayout } from '../fx/muladharaArtworkLayout';
 import { useMuladharaEnergyAnimation } from '../hooks/useMuladharaEnergyAnimation';
+import { useMuladharaPlasmaUniforms } from '../hooks/useMuladharaPlasmaUniforms';
 import type { ChakraYantrasParams } from '../types';
 
 type Props = {
@@ -34,6 +35,17 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
     overallAnimationSpeed: parameters.overallAnimationSpeed,
     energyPulseSpeed: parameters.energyPulseSpeed,
     paused: parameters.paused,
+  });
+
+  const plasmaUniforms = useMuladharaPlasmaUniforms({
+    width,
+    height,
+    layout,
+    plasmaIntensity: parameters.plasmaIntensity,
+    plasmaSpeed: parameters.plasmaSpeed,
+    overallAnimationSpeed: parameters.overallAnimationSpeed,
+    paused: parameters.paused,
+    breath: phases.breath,
   });
 
   if (!canvasKitReady || !artwork) {
@@ -60,7 +72,13 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
         goldColor={parameters.goldColor}
         breath={phases.breath}
       />
-      <PlasmaLayer plasmaIntensity={parameters.plasmaIntensity} />
+      <PlasmaLayer
+        width={width}
+        height={height}
+        layout={layout}
+        plasmaIntensity={parameters.plasmaIntensity}
+        uniforms={plasmaUniforms}
+      />
       <ParticleLayer particleDensity={parameters.particleDensity} />
       <EmissiveArtworkLayer
         image={artwork}

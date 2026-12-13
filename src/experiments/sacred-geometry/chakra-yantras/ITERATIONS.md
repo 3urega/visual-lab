@@ -103,4 +103,15 @@
 | **No hacer** | Plasma, partículas, vectorización |
 | **Captura** | `assets/chakra-yantras/screenshots/CHAKRA-01-FX01.png` (pendiente dispositivo / usuario) |
 | **Rendimiento** | Revisar PerformanceHud en Android físico (`npm run android`); web = iteración visual |
-| **Decisión** | **Revisar** — pendiente OK humano antes de FX-02 |
+| **Decisión** | **Revisar** — iluminación mejorada; plasma en FX-02 |
+
+---
+
+## CHAKRA-01-FX-02 — Plasma (SkSL)
+
+| Campo | Valor |
+|--------|--------|
+| **Objetivo** | Filamentos orgánicos rojo/naranja/dorado alrededor del yantra, sin tapar la ilustración |
+| **Código** | `muladharaPlasma.sksl.ts`, `PlasmaLayer`, `useMuladharaPlasmaUniforms` |
+| **Captura** | `CHAKRA-01-FX02.png` (pendiente) |
+| **Decisión** | **Revisar** — pendiente OK antes de FX-03 |
