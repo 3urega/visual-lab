@@ -127,5 +127,5 @@
 | **Código** | `muladharaParticles.sksl.ts`, `ParticleLayer`, `useMuladharaParticleUniforms` |
 | **Orden capas** | Tras `EmissiveArtworkLayer`, antes de `HighlightLayer` |
 | **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
-| **Evaluación** | — |
+| **Evaluación** | Ronda 1: más órbita lenta + chisporroteo sutil (shader) |
 | **Decisión** | **Pendiente** |

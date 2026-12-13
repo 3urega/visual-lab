@@ -32,7 +32,7 @@ export function useMuladharaParticleUniforms({
     'worklet';
     const t = paused ? 0 : clock.value / 1000;
     const speed =
-      particleSpeed * (0.3 + overallAnimationSpeed * 0.7) * (0.9 + breath.value * 0.2);
+      particleSpeed * (0.18 + overallAnimationSpeed * 0.42) * (0.88 + breath.value * 0.12);
     return {
       iTime: t,
       iResolution: [width, height],
