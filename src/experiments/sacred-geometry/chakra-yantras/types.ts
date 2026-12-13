@@ -8,7 +8,8 @@ export type GeometrySource =
   | 'svg-variant'
   | 'svg-compare'
   | 'art-compare'
-  | 'art-concept';
+  | 'art-concept'
+  | 'energy-fx';
 
 export type ArtConceptId = 'a' | 'b' | 'c' | 'c2';
 
@@ -40,4 +41,15 @@ export type ChakraYantrasParams = {
   primaryColor: string;
   goldColor: string;
   paused: boolean;
+  /** FX — escala del PNG maestro en canvas */
+  artworkScale: number;
+  auraIntensity: number;
+  coreIntensity: number;
+  bloomIntensity: number;
+  plasmaIntensity: number;
+  plasmaSpeed: number;
+  particleDensity: number;
+  particleSpeed: number;
+  energyPulseSpeed: number;
+  overallAnimationSpeed: number;
 };

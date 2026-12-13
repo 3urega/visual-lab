@@ -1,0 +1,35 @@
+import type { ChakraYantrasParams } from '../types';
+
+/** Valores FX compartidos; plasma/partículas en 0 hasta FX-02/03. */
+export const fx01Defaults: Pick<
+  ChakraYantrasParams,
+  | 'artworkScale'
+  | 'auraIntensity'
+  | 'coreIntensity'
+  | 'bloomIntensity'
+  | 'plasmaIntensity'
+  | 'plasmaSpeed'
+  | 'particleDensity'
+  | 'particleSpeed'
+  | 'energyPulseSpeed'
+  | 'overallAnimationSpeed'
+  | 'geometryOnly'
+  | 'paused'
+  | 'glowIntensity'
+  | 'breathSpeed'
+> = {
+  artworkScale: 0.88,
+  auraIntensity: 0.55,
+  coreIntensity: 0.62,
+  bloomIntensity: 14,
+  plasmaIntensity: 0,
+  plasmaSpeed: 0,
+  particleDensity: 0,
+  particleSpeed: 0,
+  energyPulseSpeed: 0.18,
+  overallAnimationSpeed: 0.35,
+  geometryOnly: false,
+  paused: false,
+  glowIntensity: 0,
+  breathSpeed: 0,
+};
