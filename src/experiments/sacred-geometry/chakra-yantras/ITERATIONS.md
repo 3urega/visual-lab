@@ -87,4 +87,20 @@
 | **Visor** | Preset **ILD2 — C2 refinamiento** |
 | **Notas** | Salida JPG (sin alpha nativa); recorte manual o nueva pasada para PNG transparente. Revisar núcleo (evitar sol/estrella) y balance oro/rojo. |
 | **Retoque** | Gradación JPG; alpha PNG; pasada IA núcleo → `muladhara-concept-c2-retouched.jpg` |
-| **Decisión** | **Aceptar base C2** — retocar sobre este (revisar retouched en visor) |
+| **Decisión** | **Aceptar base C2** — maestro definitivo |
+
+---
+
+## CHAKRA-01-FX-01 — Iluminación energética (Skia)
+
+| Campo | Valor |
+|--------|--------|
+| **Fase** | FX — iluminación (puerta antes de FX-02 plasma) |
+| **Objetivo** | Ilustración C2 viva: aura, núcleo, anillos, pétalos; sin redibujar geometría procedural |
+| **Asset** | `final/muladhara-keyed.png` (matte suave; original JPG intacto) |
+| **Código** | `MuladharaEnergyScene`, `fx/layers/*`, `geometrySource: energy-fx` |
+| **Presets** | FX-01 Calm / Awakening / Radiant |
+| **No hacer** | Plasma, partículas, vectorización |
+| **Captura** | `assets/chakra-yantras/screenshots/CHAKRA-01-FX01.png` (pendiente dispositivo / usuario) |
+| **Rendimiento** | Revisar PerformanceHud en Android físico (`npm run android`); web = iteración visual |
+| **Decisión** | **Revisar** — pendiente OK humano antes de FX-02 |

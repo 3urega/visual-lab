@@ -6,6 +6,7 @@ import { useChakraBreathPhase } from './hooks/useChakraYantraAnimation';
 import { ReferenceCompareOverlay } from './layers/ReferenceCompareOverlay';
 import { MuladharaArtCompareScene } from './rendering/MuladharaArtCompareScene';
 import { MuladharaArtScene } from './rendering/MuladharaArtScene';
+import { MuladharaEnergyScene } from './rendering/MuladharaEnergyScene';
 import { MuladharaScene } from './rendering/MuladharaScene';
 import { MuladharaSvgCompareScene } from './rendering/MuladharaSvgCompareScene';
 import { MuladharaSvgScene } from './rendering/MuladharaSvgScene';
@@ -42,6 +43,11 @@ export function ChakraYantrasComponent({
           assetKind={parameters.artAssetKind}
           previewScale={parameters.svgPreviewScale}
         />
+      );
+    }
+    if (parameters.geometrySource === 'energy-fx') {
+      return (
+        <MuladharaEnergyScene width={width} height={height} parameters={parameters} />
       );
     }
     if (parameters.geometrySource === 'svg-compare') {

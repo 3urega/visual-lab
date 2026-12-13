@@ -2,16 +2,17 @@
 
 Actualizado: 2026-12-13
 
-## Ahora
+## Ahora (FX-01)
 
-- [ ] Validar **CHAKRA-ASSET-MATRIX.md** (filas TRAD / PEND) con director y cliente.
-- [ ] Aprobar campaña → generar 6 prompts en `CHAKRA-PRODUCTION-PROMPTS.md`.
+- [ ] Probar preset **FX-01 — Awakening** en **Android real** (`npm run android`); mirar PerformanceHud.
+- [ ] Captura `assets/chakra-yantras/screenshots/CHAKRA-01-FX01.png`.
+- [ ] Revisar bordes del keyed PNG sobre fondo `#120608`; ajustar KEYING si hace falta.
 
 ## Hecho
 
-- [x] Sistema documental siete chakras + `final/muladhara.png`.
-- [x] Maestro C2 retouched.
+- [x] FX-01 escena + capas + presets Calm/Awakening/Radiant.
+- [x] `muladhara-keyed.png` sin tocar JPG maestro.
 
 ## No hacer sin OK
 
-- [ ] Generar svadhisthana…sahasrara · vectorización · Skia producción.
+- [ ] FX-02 plasma · FX-03 partículas · vectorización.

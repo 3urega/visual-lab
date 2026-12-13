@@ -2,9 +2,11 @@ import type { BuiltinPreset } from '@/core/presets';
 
 import type { ChakraYantrasParams } from '../types';
 
+import { fx01Defaults } from './fx01Base';
+
 export const muladharaBaseParameters: ChakraYantrasParams = {
   chakraId: 'muladhara',
-  geometrySource: 'art-concept',
+  geometrySource: 'energy-fx',
   artConcept: 'c2',
   artAssetKind: 'isolated',
   svgCompareSet: 'c-refine',
@@ -17,15 +19,58 @@ export const muladharaBaseParameters: ChakraYantrasParams = {
   petalLength: 0.26,
   squareSize: 0.18,
   ringThickness: 0.042,
-  geometryOnly: true,
-  glowIntensity: 0,
-  breathSpeed: 0,
   primaryColor: '#c41e3a',
   goldColor: '#f0c878',
-  paused: true,
+  ...fx01Defaults,
+};
+
+const fxBase = {
+  ...muladharaBaseParameters,
+  geometrySource: 'energy-fx' as const,
+  geometryOnly: false,
+  showReferenceOverlay: false,
 };
 
 export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
+  {
+    id: 'fx01-calm',
+    name: 'FX-01 — Calm',
+    description: 'Iluminación suave, pulso contemplativo.',
+    parameters: {
+      ...fxBase,
+      auraIntensity: 0.42,
+      coreIntensity: 0.48,
+      bloomIntensity: 10,
+      energyPulseSpeed: 0.12,
+      overallAnimationSpeed: 0.22,
+    },
+  },
+  {
+    id: 'fx01-awakening',
+    name: 'FX-01 — Awakening',
+    description: 'Energía creciente, anillos más vivos.',
+    parameters: {
+      ...fxBase,
+      auraIntensity: 0.58,
+      coreIntensity: 0.68,
+      bloomIntensity: 14,
+      energyPulseSpeed: 0.22,
+      overallAnimationSpeed: 0.38,
+    },
+  },
+  {
+    id: 'fx01-radiant',
+    name: 'FX-01 — Radiant',
+    description: 'Máxima intensidad cinematográfica (FX-01).',
+    parameters: {
+      ...fxBase,
+      auraIntensity: 0.78,
+      coreIntensity: 0.85,
+      bloomIntensity: 18,
+      energyPulseSpeed: 0.28,
+      overallAnimationSpeed: 0.45,
+    },
+  },
   {
     id: 'ild-compare-isolated',
     name: 'ILD — comparar A/B/C (aislado)',

@@ -60,6 +60,7 @@ Formato: **aceptada** | **revisable** | **descartada** — con fecha y motivo br
 | 2026-12-13 | GVD oculto en visor lab (presets/inspector) | Aceptada | Solo ILD (+ G1 archivo interno) |
 | 2026-12-13 | Sistema producción siete chakras (ART-DIRECTION, MATRIX, SPEC, prompts) | Aceptada | `assets/chakra-yantras/CHAKRA-*.md`; campaña sin generar |
 | 2026-12-13 | `final/muladhara.png` desde maestro C2 alpha | Aceptada | No editar JPG maestro |
+| 2026-12-13 | FX-01 Skia sobre PNG keyed; capas separadas; plasma/partículas stub | Aceptada | Ver `FX-01.md`; sin FX-02 hasta revisión |
 
 ## Descartadas (objetivo artístico Muladhara)
 

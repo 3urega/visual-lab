@@ -5,9 +5,13 @@
 | Campo | Valor |
 |--------|--------|
 | **Experimento** | CHAKRA-01 Muladhara |
-| **Fase** | **Sistema siete chakras** — documentación + campaña pendiente |
-| **Última decisión** | Maestro Muladhara C2; `final/muladhara.png`; matriz y prompts en `assets/chakra-yantras/` |
+| **Fase** | **FX-01** — iluminación Skia sobre maestro C2 |
+| **Última decisión** | Sistema siete chakras documentado; FX-01 implementado en lab |
+
+## Iteración activa
+
+**CHAKRA-01-FX-01** — presets Calm / Awakening / Radiant · Fuente **FX — energía cinematográfica**.
 
 ## Siguiente
 
-Aprobación para ejecutar `CHAKRA-PRODUCTION-PROMPTS.md` (6 imágenes). Sin vectorizar / Skia producción.
+Captura `CHAKRA-01-FX01.png` en Android + revisión artística → puerta FX-02 plasma.
