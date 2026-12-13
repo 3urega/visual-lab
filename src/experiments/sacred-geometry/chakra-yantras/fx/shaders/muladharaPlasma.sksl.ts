@@ -72,7 +72,7 @@ vec4 main(vec2 fragCoord) {
   emit += innerSource * smoothstep(0.42, 0.72, tendril) * 0.42;
 
   float escapeBand = smoothstep(0.3, 0.55, r) * (1.0 - smoothstep(0.72, 1.0, r));
-  emit *= 0.38 + escapeBand * (0.92 + fil * 0.55);
+  emit *= 0.52 + escapeBand * 0.95;
   emit *= 0.72 + upBias * 0.28;
 
   float outerFade = 1.0 - smoothstep(0.62, 0.98, r);

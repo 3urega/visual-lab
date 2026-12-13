@@ -57,7 +57,6 @@ export function MuladharaEnergyScene({ width, height, parameters }: Props) {
     plasmaSpeed: parameters.plasmaSpeed,
     overallAnimationSpeed: parameters.overallAnimationSpeed,
     paused: parameters.paused,
-    breath: phases.breath,
   });
 
   if (!canvasKitReady || !artwork) {
