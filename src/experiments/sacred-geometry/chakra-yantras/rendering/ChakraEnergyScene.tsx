@@ -56,6 +56,7 @@ export function ChakraEnergyScene({ width, height, parameters }: Props) {
     overallAnimationSpeed: parameters.overallAnimationSpeed,
     paused: parameters.paused,
     breath: phases.breath,
+    particleVisibilityScale: profile.particleVisibilityScale,
   });
 
   const plasmaUniforms = useMuladharaPlasmaUniforms({
@@ -114,12 +115,6 @@ export function ChakraEnergyScene({ width, height, parameters }: Props) {
         breath={phases.breath}
         coreFlicker={phases.coreFlicker}
       />
-      <ParticleLayer
-        width={width}
-        height={height}
-        particleDensity={parameters.particleDensity}
-        uniforms={particleUniforms}
-      />
       <HighlightLayer
         layout={layout}
         energyLayout={profile}
@@ -131,6 +126,12 @@ export function ChakraEnergyScene({ width, height, parameters }: Props) {
         breath={phases.breath}
         ringWave={phases.ringWave}
         coreFlicker={phases.coreFlicker}
+      />
+      <ParticleLayer
+        width={width}
+        height={height}
+        particleDensity={parameters.particleDensity}
+        uniforms={particleUniforms}
       />
     </Canvas>
   );

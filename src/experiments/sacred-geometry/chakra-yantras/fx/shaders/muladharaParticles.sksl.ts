@@ -7,6 +7,7 @@ uniform float iArtRadius;
 uniform float iDensity;
 uniform float iSpeed;
 uniform float iBreath;
+uniform float iVisibility;
 uniform vec3 iColorDeep;
 uniform vec3 iColorMid;
 uniform vec3 iColorBright;
@@ -120,8 +121,10 @@ vec4 main(vec2 fragCoord) {
     col = mix(col, iColorBright, smoothstep(0.65, 0.95, h1) * 0.35);
     float glintMix = min(1.0, max(isCrackle * crackle, isGlint * shimmer * 1.1));
     col = mix(col, warmGlint, glintMix);
+    col = mix(col, vec3(1.0, 0.97, 0.88), glintMix * 0.62);
 
     float a = (core + halo) * twinkle * intensity * localMask * region * (0.34 + 0.66 * iDensity);
+    a *= max(iVisibility, 0.35);
     a *= mix(1.0, 0.75 + crackle * 0.65, isCrackle);
     a *= mix(1.0, 1.45 + lumBase * 0.35, isGlint);
 

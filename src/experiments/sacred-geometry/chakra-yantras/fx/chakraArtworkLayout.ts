@@ -20,6 +20,8 @@ export type ChakraEnergyLayoutProfile = {
   };
   petalHighlightRadius: number;
   petalHighlights: readonly PetalHighlightDir[];
+  /** Compensa paletas claras (p. ej. sacral) donde motas y plasma se confunden. */
+  particleVisibilityScale: number;
 };
 
 const FOUR_CARDINALS: readonly PetalHighlightDir[] = [
@@ -41,6 +43,7 @@ const MULADHARA_PROFILE: ChakraEnergyLayoutProfile = {
   ringRadius: { outer: 0.46, inner: 0.17, core: 0.09 },
   petalHighlightRadius: 0.41,
   petalHighlights: FOUR_CARDINALS,
+  particleVisibilityScale: 1,
 };
 
 const SVADHISTHANA_PROFILE: ChakraEnergyLayoutProfile = {
@@ -48,6 +51,7 @@ const SVADHISTHANA_PROFILE: ChakraEnergyLayoutProfile = {
   ringRadius: { outer: 0.47, inner: 0.18, core: 0.095 },
   petalHighlightRadius: 0.4,
   petalHighlights: sixPetalDirections(),
+  particleVisibilityScale: 1.55,
 };
 
 const PROFILES: Record<ChakraYantraId, ChakraEnergyLayoutProfile> = {

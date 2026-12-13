@@ -125,7 +125,7 @@
 |--------|--------|
 | **Objetivo** | Motas orbitales y chispas ligeras; sin coste React por partícula |
 | **Código** | `muladharaParticles.sksl.ts`, `ParticleLayer`, `useMuladharaParticleUniforms` |
-| **Orden capas** | Tras `EmissiveArtworkLayer`, antes de `HighlightLayer` |
+| **Orden capas** | Tras `HighlightLayer` (última capa FX) |
 | **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
 | **Evaluación** | Ronda 1: órbita lenta + chisporroteo. Ronda 2: más glints, trayectorias menos predecibles, intensidad por mota. |
 | **Decisión** | **Aceptar** — incluido en look definitivo (`DEFINITIVE-FX.md`) |

@@ -17,6 +17,7 @@ type Options = {
   overallAnimationSpeed: number;
   paused: boolean;
   breath: SharedValue<number>;
+  particleVisibilityScale: number;
 };
 
 export function useMuladharaParticleUniforms({
@@ -30,6 +31,7 @@ export function useMuladharaParticleUniforms({
   overallAnimationSpeed,
   paused,
   breath,
+  particleVisibilityScale,
 }: Options) {
   const clock = useClock();
   const deep = parseHexColorRgb(primaryColor);
@@ -53,6 +55,7 @@ export function useMuladharaParticleUniforms({
       iDensity: particleDensity,
       iSpeed: speed,
       iBreath: breath.value,
+      iVisibility: particleVisibilityScale,
       iColorDeep: deep,
       iColorMid: mid,
       iColorBright: bright,
