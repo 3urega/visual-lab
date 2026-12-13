@@ -2,11 +2,17 @@ import { Blur, Circle, Group, RadialGradient, vec } from '@shopify/react-native-
 import type { SharedValue } from 'react-native-reanimated';
 import { useDerivedValue } from 'react-native-reanimated';
 
-import { ENERGY_RING_RADIUS, type ArtworkLayout } from '../muladharaArtworkLayout';
+import {
+  coreRadianceOuterPulse,
+  coreVolumetricOpacity,
+} from '../chakraEnergyLighting';
+import type { ArtworkLayout } from '../chakraArtworkLayout';
 
 type Props = {
   layout: ArtworkLayout;
+  ringRadius: { outer: number; inner: number; core: number };
   coreIntensity: number;
+  centerBrightnessScale: number;
   bloomIntensity: number;
   auraIntensity: number;
   primaryColor: string;
@@ -17,7 +23,9 @@ type Props = {
 /** Luz volumétrica bajo el símbolo (antes del PNG nítido). */
 export function CoreRadianceLayer({
   layout,
+  ringRadius,
   coreIntensity,
+  centerBrightnessScale,
   bloomIntensity,
   auraIntensity,
   primaryColor,
@@ -25,15 +33,13 @@ export function CoreRadianceLayer({
   breath,
 }: Props) {
   const half = layout.size / 2;
-  const coreR = half * ENERGY_RING_RADIUS.core;
+  const coreR = half * ringRadius.core;
 
-  /** Núcleo: 0 → mitad del pico anterior; va ligado al breath del aura. */
-  const coreGlow = useDerivedValue(
-    () =>
-      breath.value * 0.5 * (0.72 + 0.28 + coreIntensity * 0.35),
+  const coreGlow = useDerivedValue(() =>
+    coreVolumetricOpacity(breath.value, coreIntensity, centerBrightnessScale),
   );
-  const outerPulse = useDerivedValue(
-    () => 0.26 * auraIntensity + breath.value * 0.22 * auraIntensity,
+  const outerPulse = useDerivedValue(() =>
+    coreRadianceOuterPulse(breath.value, auraIntensity),
   );
 
   const blurTight = Math.max(6, bloomIntensity * 0.28);

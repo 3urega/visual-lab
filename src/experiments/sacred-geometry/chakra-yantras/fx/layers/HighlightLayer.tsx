@@ -2,15 +2,14 @@ import { Blur, Circle, Group, RadialGradient, vec } from '@shopify/react-native-
 import type { SharedValue } from 'react-native-reanimated';
 import { useDerivedValue } from 'react-native-reanimated';
 
-import {
-  ENERGY_RING_RADIUS,
-  PETAL_HIGHLIGHT_RADIUS,
-  type ArtworkLayout,
-} from '../muladharaArtworkLayout';
+import { coreHotspotOpacity } from '../chakraEnergyLighting';
+import type { ArtworkLayout, ChakraEnergyLayoutProfile } from '../chakraArtworkLayout';
 
 type Props = {
   layout: ArtworkLayout;
+  energyLayout: ChakraEnergyLayoutProfile;
   coreIntensity: number;
+  centerBrightnessScale: number;
   bloomIntensity: number;
   goldColor: string;
   primaryColor: string;
@@ -19,16 +18,11 @@ type Props = {
   coreFlicker: SharedValue<number>;
 };
 
-const CARDINALS = [
-  { dx: 0, dy: -1 },
-  { dx: 1, dy: 0 },
-  { dx: 0, dy: 1 },
-  { dx: -1, dy: 0 },
-] as const;
-
 export function HighlightLayer({
   layout,
+  energyLayout,
   coreIntensity,
+  centerBrightnessScale,
   bloomIntensity,
   goldColor,
   primaryColor,
@@ -37,9 +31,10 @@ export function HighlightLayer({
   coreFlicker,
 }: Props) {
   const half = layout.size / 2;
-  const outerR = half * ENERGY_RING_RADIUS.outer;
-  const innerR = half * ENERGY_RING_RADIUS.inner;
-  const coreR = half * ENERGY_RING_RADIUS.core;
+  const { ringRadius, petalHighlightRadius, petalHighlights } = energyLayout;
+  const outerR = half * ringRadius.outer;
+  const innerR = half * ringRadius.inner;
+  const coreR = half * ringRadius.core;
 
   const ringGlowOuter = useDerivedValue(
     () => (0.25 + ringWave.value * 0.35) * coreIntensity,
@@ -53,8 +48,8 @@ export function HighlightLayer({
   const ringLineInner = useDerivedValue(
     () => (0.42 + (1 - ringWave.value) * 0.38) * coreIntensity,
   );
-  const coreHotspot = useDerivedValue(
-    () => breath.value * 0.5 * (0.55 + 0.35 + 0.45) * coreIntensity,
+  const coreHotspot = useDerivedValue(() =>
+    coreHotspotOpacity(breath.value, coreIntensity, centerBrightnessScale),
   );
   const petalEmber = useDerivedValue(() => 0.22 + breath.value * 0.14);
 
@@ -102,9 +97,9 @@ export function HighlightLayer({
         opacity={ringLineInner}
       />
 
-      {CARDINALS.map((c, i) => {
-        const px = layout.cx + c.dx * half * PETAL_HIGHLIGHT_RADIUS;
-        const py = layout.cy + c.dy * half * PETAL_HIGHLIGHT_RADIUS;
+      {petalHighlights.map((c, i) => {
+        const px = layout.cx + c.dx * half * petalHighlightRadius;
+        const py = layout.cy + c.dy * half * petalHighlightRadius;
         return (
           <Group key={i}>
             <Circle cx={px} cy={py} r={layout.size * 0.1} opacity={petalEmber}>

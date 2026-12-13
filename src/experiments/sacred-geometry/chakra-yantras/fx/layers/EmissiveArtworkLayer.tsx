@@ -3,13 +3,17 @@ import type { SkImage } from '@shopify/react-native-skia';
 import type { SharedValue } from 'react-native-reanimated';
 import { useDerivedValue } from 'react-native-reanimated';
 
-import { ENERGY_RING_RADIUS, type ArtworkLayout } from '../muladharaArtworkLayout';
+import { coreSurfaceGleamOpacity } from '../chakraEnergyLighting';
+import type { ArtworkLayout } from '../chakraArtworkLayout';
 
 type Props = {
   image: SkImage | null;
   layout: ArtworkLayout;
+  ringRadius: { outer: number; inner: number; core: number };
   coreIntensity: number;
+  centerBrightnessScale: number;
   bloomIntensity: number;
+  goldColor: string;
   breath: SharedValue<number>;
   coreFlicker: SharedValue<number>;
 };
@@ -20,8 +24,11 @@ type Props = {
 export function EmissiveArtworkLayer({
   image,
   layout,
+  ringRadius,
   coreIntensity,
+  centerBrightnessScale,
   bloomIntensity,
+  goldColor,
   breath,
   coreFlicker,
 }: Props) {
@@ -32,12 +39,14 @@ export function EmissiveArtworkLayer({
   const { x, y, size, cx, cy } = layout;
   const pad = size * 0.015;
   const half = size / 2;
-  const coreR = half * ENERGY_RING_RADIUS.core;
+  const coreR = half * ringRadius.core;
 
   const haloStrength = useDerivedValue(
     () => 0.42 + breath.value * 0.18 + coreIntensity * 0.25 + coreFlicker.value * 0.12,
   );
-  const surfaceGleam = useDerivedValue(() => breath.value * 0.14);
+  const surfaceGleam = useDerivedValue(() =>
+    coreSurfaceGleamOpacity(breath.value, centerBrightnessScale),
+  );
 
   const b1 = Math.max(4, bloomIntensity * 0.32);
   const b2 = Math.max(8, bloomIntensity * 0.58);
@@ -71,7 +80,7 @@ export function EmissiveArtworkLayer({
         <RadialGradient
           c={vec(cx, cy)}
           r={coreR * 1.2}
-          colors={['#ffffff90', '#f0c87850', '#00000000']}
+          colors={['#ffffff90', `${goldColor}50`, '#00000000']}
           positions={[0, 0.45, 1]}
         />
         <Blur blur={Math.max(2, b1 * 0.35)} />

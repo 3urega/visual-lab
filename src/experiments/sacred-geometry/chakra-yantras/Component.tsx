@@ -4,9 +4,9 @@ import type { ExperimentComponentProps } from '@/core/Experiment';
 
 import { useChakraBreathPhase } from './hooks/useChakraYantraAnimation';
 import { ReferenceCompareOverlay } from './layers/ReferenceCompareOverlay';
-import { MuladharaArtCompareScene } from './rendering/MuladharaArtCompareScene';
-import { MuladharaArtScene } from './rendering/MuladharaArtScene';
-import { MuladharaEnergyScene } from './rendering/MuladharaEnergyScene';
+import { ChakraArtCompareScene } from './rendering/ChakraArtCompareScene';
+import { ChakraArtScene } from './rendering/ChakraArtScene';
+import { ChakraEnergyScene } from './rendering/ChakraEnergyScene';
 import { MuladharaScene } from './rendering/MuladharaScene';
 import { MuladharaSvgCompareScene } from './rendering/MuladharaSvgCompareScene';
 import { MuladharaSvgScene } from './rendering/MuladharaSvgScene';
@@ -26,7 +26,8 @@ export function ChakraYantrasComponent({
   const renderCore = () => {
     if (parameters.geometrySource === 'art-compare') {
       return (
-        <MuladharaArtCompareScene
+        <ChakraArtCompareScene
+          chakraId={parameters.chakraId}
           width={width}
           height={height}
           assetKind={parameters.artAssetKind}
@@ -36,7 +37,8 @@ export function ChakraYantrasComponent({
     }
     if (parameters.geometrySource === 'art-concept') {
       return (
-        <MuladharaArtScene
+        <ChakraArtScene
+          chakraId={parameters.chakraId}
           width={width}
           height={height}
           concept={parameters.artConcept}
@@ -47,7 +49,7 @@ export function ChakraYantrasComponent({
     }
     if (parameters.geometrySource === 'energy-fx') {
       return (
-        <MuladharaEnergyScene width={width} height={height} parameters={parameters} />
+        <ChakraEnergyScene width={width} height={height} parameters={parameters} />
       );
     }
     if (parameters.geometrySource === 'svg-compare') {

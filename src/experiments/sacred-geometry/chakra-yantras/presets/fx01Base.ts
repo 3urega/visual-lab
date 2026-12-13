@@ -6,6 +6,7 @@ export const fx01Defaults: Pick<
   | 'artworkScale'
   | 'auraIntensity'
   | 'coreIntensity'
+  | 'centerBrightnessScale'
   | 'bloomIntensity'
   | 'plasmaIntensity'
   | 'plasmaSpeed'
@@ -21,6 +22,7 @@ export const fx01Defaults: Pick<
   artworkScale: 0.88,
   auraIntensity: 0.68,
   coreIntensity: 0.82,
+  centerBrightnessScale: 1,
   bloomIntensity: 18,
   plasmaIntensity: 0.52,
   plasmaSpeed: 0.42,

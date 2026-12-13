@@ -41,12 +41,13 @@ Documentos consultados: `camino/docs/00-product-definition/DOC-03.1.md`, `DOC-07
 | Secundarios | Coral cálido, oro suave, blanco luna | ART propuesta |
 | Elemento | Agua | TRAD — PEND DOC-03.2 |
 | Temas | Emoción, sensibilidad, creatividad (cierre Muladhara) | DOC-03.1 transición |
-| Geometría / yantra | Loto **6 pétalos**; círculo; media luna (agua); geometría interior acorde | TRAD — **validar** con DOC-03.2 |
+| Geometría / yantra | Loto **6 pétalos**; anillo; **hexagrama**; **luna** + **ondas agua**; bindu (emblema cliente) | ART (emblema 2026-12-13) |
 | Bija | VAM (trad.) | TRAD — PEND validación UI |
 | Ornamentación | Filigrana fluida, curvas acuáticas; menos angular que Muladhara | ART |
 | Personalidad | Fluida, sensual-serena, reflectante | ART |
 | Diferencia | 6 pétalos; lectura naranja; motivos curvos / lunar | vs Muladhara |
-| Asset `final/` | **Pendiente** | — |
+| Asset `final/` | **`svadhisthana-keyed.png`** (ILD2 interino) | ART |
+| Referencia modelo | `references/svadhisthana-target-reference.png` | Cliente |
 
 ---
 

@@ -1,4 +1,4 @@
-export type ChakraYantraId = 'muladhara';
+export type ChakraYantraId = 'muladhara' | 'svadhisthana';
 
 /** Imagen en escena solo vía preset compare-lineup (composición explícita). */
 export type ReferenceMode = 'seven-lineup';
@@ -11,7 +11,7 @@ export type GeometrySource =
   | 'art-concept'
   | 'energy-fx';
 
-export type ArtConceptId = 'a' | 'b' | 'c' | 'c2';
+export type ArtConceptId = 'a' | 'b' | 'c' | 'c2' | 'emblem' | 'retouched';
 
 export type ArtAssetKind = 'isolated' | 'ambient';
 
@@ -45,6 +45,8 @@ export type ChakraYantrasParams = {
   artworkScale: number;
   auraIntensity: number;
   coreIntensity: number;
+  /** 1 = calibración actual; escala brillo del bindu en todos los chakras (`chakraEnergyLighting.ts`). */
+  centerBrightnessScale: number;
   bloomIntensity: number;
   plasmaIntensity: number;
   plasmaSpeed: number;

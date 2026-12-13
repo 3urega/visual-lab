@@ -3,12 +3,15 @@ import { useClock } from '@shopify/react-native-skia/lib/module/external/reanima
 import type { SharedValue } from 'react-native-reanimated';
 import { useDerivedValue } from 'react-native-reanimated';
 
-import type { ArtworkLayout } from '../fx/muladharaArtworkLayout';
+import { parseHexColorRgb } from '../fx/parseHexColor';
+import type { ArtworkLayout } from '../fx/chakraArtworkLayout';
 
 type Options = {
   width: number;
   height: number;
   layout: ArtworkLayout;
+  primaryColor: string;
+  goldColor: string;
   particleDensity: number;
   particleSpeed: number;
   overallAnimationSpeed: number;
@@ -20,6 +23,8 @@ export function useMuladharaParticleUniforms({
   width,
   height,
   layout,
+  primaryColor,
+  goldColor,
   particleDensity,
   particleSpeed,
   overallAnimationSpeed,
@@ -27,6 +32,13 @@ export function useMuladharaParticleUniforms({
   breath,
 }: Options) {
   const clock = useClock();
+  const deep = parseHexColorRgb(primaryColor);
+  const bright = parseHexColorRgb(goldColor);
+  const mid: [number, number, number] = [
+    (deep[0] + bright[0] * 0.5) / 1.5,
+    (deep[1] + bright[1] * 0.5) / 1.5,
+    (deep[2] + bright[2] * 0.5) / 1.5,
+  ];
 
   return useDerivedValue((): Uniforms => {
     'worklet';
@@ -41,6 +53,9 @@ export function useMuladharaParticleUniforms({
       iDensity: particleDensity,
       iSpeed: speed,
       iBreath: breath.value,
+      iColorDeep: deep,
+      iColorMid: mid,
+      iColorBright: bright,
     };
   });
 }

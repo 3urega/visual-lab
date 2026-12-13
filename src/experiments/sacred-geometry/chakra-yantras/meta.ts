@@ -5,7 +5,7 @@ export const chakraYantrasMeta = {
   id: 'chakra-yantras',
   name: 'Chakra Yantras',
   description:
-    'Yantras sagrados: Muladhara — GVD con variantes SVG (preview) y baseline procedural G1.',
+    'Yantras sagrados — Muladhara (definitivo) y Svadhisthana (CHAKRA-02); ILD + FX Skia.',
   family: 'geometry' as ExperimentFamily,
   tags: ['Skia', 'Reanimated', 'Sacred geometry', 'Chakras'],
   portability: 'adaptable' as PortabilityStatus,

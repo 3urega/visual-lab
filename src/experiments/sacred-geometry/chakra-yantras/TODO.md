@@ -2,17 +2,18 @@
 
 Actualizado: 2026-12-13
 
-## Siguiente
+## Opcional
 
-- [ ] Captura `assets/chakra-yantras/screenshots/CHAKRA-01-definitive.png` (preset / reload default).
-- [ ] `npm run android` + PerformanceHud en dispositivo real.
+- [ ] Captura `CHAKRA-02-compare-emblem-master.png`
+- [ ] `npm run android` PerformanceHud (Svadhisthana definitivo)
+- [ ] Retoque 2048 / JPG maestro si hace falta antes de Camino
 
 ## Hecho
 
-- [x] Look **definitivo** — `muladharaDefinitiveParameters` + `DEFINITIVE-FX.md`
-- [x] FX-01 / FX-02 / FX-03 — aceptados
-- [x] Maestro C2 + `muladhara-keyed.png`
+- [x] CHAKRA-02 aceptado + `svadhisthanaDefinitiveParameters`
+- [x] FX multi-chakra (`chakraEnergyLighting`, `ChakraEnergyScene`)
+- [x] CHAKRA-01 definitivo
 
 ## No hacer sin decisión
 
-- [ ] Vectorización · integración Camino · otros 6 chakras.
+- [ ] Manipura · integración Camino

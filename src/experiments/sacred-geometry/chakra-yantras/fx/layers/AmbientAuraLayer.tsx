@@ -2,7 +2,8 @@ import { Blur, Circle, Group, RadialGradient, vec } from '@shopify/react-native-
 import type { SharedValue } from 'react-native-reanimated';
 import { useDerivedValue } from 'react-native-reanimated';
 
-import type { ArtworkLayout } from '../muladharaArtworkLayout';
+import { auraGoldOpacity, auraMidOpacity, auraOuterOpacity } from '../chakraEnergyLighting';
+import type { ArtworkLayout } from '../chakraArtworkLayout';
 
 type Props = {
   layout: ArtworkLayout;
@@ -21,15 +22,11 @@ export function AmbientAuraLayer({
   goldColor,
   breath,
 }: Props) {
-  const outerOpacity = useDerivedValue(
-    () => 0.3 * auraIntensity + breath.value * 0.26 * auraIntensity,
+  const outerOpacity = useDerivedValue(() =>
+    auraOuterOpacity(breath.value, auraIntensity),
   );
-  const midOpacity = useDerivedValue(
-    () => 0.2 * auraIntensity + breath.value * 0.2 * auraIntensity,
-  );
-  const goldOpacity = useDerivedValue(
-    () => 0.14 * auraIntensity + breath.value * 0.16 * auraIntensity,
-  );
+  const midOpacity = useDerivedValue(() => auraMidOpacity(breath.value, auraIntensity));
+  const goldOpacity = useDerivedValue(() => auraGoldOpacity(breath.value, auraIntensity));
 
   const outerR = layout.size * 0.72;
   const midR = layout.size * 0.54;

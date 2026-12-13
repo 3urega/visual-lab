@@ -129,3 +129,32 @@
 | **Captura** | `CHAKRA-01-FX03.png` (pendiente) |
 | **Evaluación** | Ronda 1: órbita lenta + chisporroteo. Ronda 2: más glints, trayectorias menos predecibles, intensidad por mota. |
 | **Decisión** | **Aceptar** — incluido en look definitivo (`DEFINITIVE-FX.md`) |
+
+---
+
+## CHAKRA-02-SVADHISTHANA — ILD2 (emblema único)
+
+| Campo | Valor |
+|--------|--------|
+| **Método** | Sin ILD1 A/B/C — modelo cliente = emblema dorado |
+| **Referencias** | `references/svadhisthana-target-reference.png`, `concepts/svadhisthana-emblem-source.png` |
+| **Maestro interino** | `concepts/svadhisthana-concept-retouched.png` (copia inicial; retoque fino opcional) |
+| **Keyed** | `final/svadhisthana-keyed.png` (`scripts/key-svadhisthana-emblem.mjs`) |
+| **Lab** | Presets CHAKRA-02, `chakraId`, `ChakraArt*`, FX preview `svadhisthana-definitive` |
+| **Geometría** | 6 pétalos, hexagrama, luna, agua — según emblema + matriz |
+| **Captura** | `CHAKRA-02-compare-emblem-master.png` (pendiente) |
+| **Evaluación** | Emblema aceptado como modelo; keyed interino válido para lab |
+| **Decisión** | **Aceptar** — `svadhisthanaDefinitiveParameters`; retoque fino 2048 opcional más adelante |
+
+---
+
+## CHAKRA-02-FX — Stack energético (heredado)
+
+| Campo | Valor |
+|--------|--------|
+| **Alcance** | FX-01 iluminación + FX-02 plasma + FX-03 partículas (paridad Muladhara) |
+| **Escena** | `ChakraEnergyScene.tsx` · `chakraId` + `getChakraMasterKeyed` |
+| **Calibración** | `chakraEnergyLighting.ts`, `chakraArtworkLayout.ts` (6 pétalos sacral) |
+| **Presets** | `CHAKRA-02 — definitivo`, `svadhisthana-fx-calm/awakening/radiant` |
+| **Captura** | `CHAKRA-02-FX-definitivo.png` (pendiente Android) |
+| **Decisión** | **Aceptar** en lab — validar en dispositivo cuando convenga |

@@ -15,7 +15,7 @@ type Props = {
 
 /** FX-03 — motas orbitales (shader fullscreen). */
 export function ParticleLayer({ width, height, particleDensity, uniforms }: Props) {
-  const effect = useSkiaRuntimeEffect(MULADHARA_PARTICLES_SKSL, 'muladhara-particles');
+  const effect = useSkiaRuntimeEffect(MULADHARA_PARTICLES_SKSL, 'chakra-particles');
 
   if (particleDensity <= 0.01 || !effect || width <= 0 || height <= 0) {
     return null;

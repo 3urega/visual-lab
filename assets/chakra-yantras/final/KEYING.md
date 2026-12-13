@@ -10,3 +10,15 @@
 Si aparecen halos negros o franjas en pétalos: no bajar `t1` de forma agresiva; valorar máscara manual o segmentación ML (p. ej. rembg) en iteración posterior.
 
 `muladhara.png` (copia alpha anterior) se mantiene; **Skia FX usa `muladhara-keyed.png`.**
+
+---
+
+## Svadhisthana (CHAKRA-02)
+
+| Campo | Valor |
+|--------|--------|
+| **Original (no modificar)** | `../concepts/svadhisthana-emblem-source.png` |
+| **Maestro ILD2 (interino)** | `../concepts/svadhisthana-concept-retouched.png` (copia inicial del emblema) |
+| **Derivado RGBA** | `svadhisthana-keyed.png` |
+| **Script** | `scripts/key-svadhisthana-emblem.mjs` |
+| **Técnica** | Eliminar damero (grises neutros sat &lt; 22) y negro puro; matte suave en bordes oscuros |

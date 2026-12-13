@@ -7,6 +7,9 @@ uniform float iArtRadius;
 uniform float iDensity;
 uniform float iSpeed;
 uniform float iBreath;
+uniform vec3 iColorDeep;
+uniform vec3 iColorMid;
+uniform vec3 iColorBright;
 
 float hash21(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -112,10 +115,9 @@ vec4 main(vec2 fragCoord) {
     twinkle = mix(twinkle, 0.12 + crackle * 0.92, isCrackle);
     twinkle = mix(twinkle, driftGlow * (0.62 + shimmer * 1.05), isGlint);
 
-    vec3 crimson = vec3(1.0, 0.38, 0.18);
-    vec3 gold = vec3(1.0, 0.84, 0.42);
-    vec3 warmGlint = vec3(1.0, 0.94, 0.76);
-    vec3 col = mix(crimson, gold, smoothstep(0.2, 0.88, h1));
+    vec3 warmGlint = mix(iColorMid, iColorBright, 0.72);
+    vec3 col = mix(iColorDeep, iColorMid, smoothstep(0.2, 0.88, h1));
+    col = mix(col, iColorBright, smoothstep(0.65, 0.95, h1) * 0.35);
     float glintMix = min(1.0, max(isCrackle * crackle, isGlint * shimmer * 1.1));
     col = mix(col, warmGlint, glintMix);
 

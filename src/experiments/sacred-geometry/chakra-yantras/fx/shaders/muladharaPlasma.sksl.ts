@@ -7,6 +7,9 @@ uniform float iArtRadius;
 uniform float iIntensity;
 uniform float iSpeed;
 uniform float iTurbulence;
+uniform vec3 iColorDeep;
+uniform vec3 iColorMid;
+uniform vec3 iColorBright;
 
 float hash21(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -79,15 +82,12 @@ vec4 main(vec2 fragCoord) {
   emit *= outerFade;
   emit *= smoothstep(0.06, 0.15, r);
 
-  vec3 crimson = vec3(0.92, 0.14, 0.12);
-  vec3 amber = vec3(1.0, 0.45, 0.12);
-  vec3 gold = vec3(1.0, 0.78, 0.32);
-  vec3 paleMist = vec3(1.0, 0.62, 0.28);
+  vec3 paleMist = mix(iColorMid, iColorBright, 0.55);
 
   float heat = clamp(emit * 1.35, 0.0, 1.0);
   float radialTint = mix(heat, heat * 0.82, smoothstep(0.38, 0.9, r));
-  vec3 col = mix(crimson, amber, smoothstep(0.1, 0.58, radialTint));
-  col = mix(col, gold, smoothstep(0.45, 0.88, radialTint) * 0.72);
+  vec3 col = mix(iColorDeep, iColorMid, smoothstep(0.1, 0.58, radialTint));
+  col = mix(col, iColorBright, smoothstep(0.45, 0.88, radialTint) * 0.72);
   col = mix(col, paleMist, smoothstep(0.55, 0.95, r) * emit * 0.45);
 
   float alpha = emit * iIntensity * (0.62 + outerFade * 0.22);

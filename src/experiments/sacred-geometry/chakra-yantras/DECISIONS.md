@@ -66,6 +66,10 @@ Formato: **aceptada** | **revisable** | **descartada** — con fecha y motivo br
 | 2026-12-13 | FX-02 plumas radiales evaporando hacia afuera | Aceptada | Más espectacular; sin pulso uniforme de aura |
 | 2026-12-13 | **Look definitivo** = `defaultParameters` al recargar | Aceptada | `muladharaDefinitiveParameters` · `DEFINITIVE-FX.md` |
 | 2026-12-13 | Stack FX Muladhara (FX-01–03) cerrado en lab | Aceptada | Plasma constante + aura que respira; partículas |
+| 2026-12-13 | CHAKRA-02 Svadhisthana — emblema dorado como modelo único | Aceptada | Sin ILD1 A/B/C; ver `ITERATIONS.md` CHAKRA-02 |
+| 2026-12-13 | CHAKRA-02 maestro + keyed aceptados (interino) | Aceptada | `svadhisthanaDefinitiveParameters` |
+| 2026-12-13 | FX multi-chakra compartido (`ChakraEnergyScene`, `chakraEnergyLighting`) | Aceptada | Un solo punto para brillo del centro |
+| 2026-12-13 | CHAKRA-02 paridad FX-01–03 (plasma/partículas + perfil 6 pétalos) | Aceptada | `chakraArtworkLayout`, presets `svadhisthana-fx-*` |
 
 ## Descartadas (objetivo artístico Muladhara)
 

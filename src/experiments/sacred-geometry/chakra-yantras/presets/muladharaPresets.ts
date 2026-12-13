@@ -3,6 +3,11 @@ import type { BuiltinPreset } from '@/core/presets';
 import type { ChakraYantrasParams } from '../types';
 
 import { muladharaDefinitiveParameters } from './muladharaDefinitive';
+import {
+  fx01AwakeningVariant,
+  fx01CalmVariant,
+  fx01RadiantVariant,
+} from './fx01PresetVariants';
 
 /** Default al recargar = look definitivo (ver `DEFINITIVE-FX.md`). */
 export const muladharaBaseParameters: ChakraYantrasParams = {
@@ -29,15 +34,7 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
     description: 'Iluminación suave, pulso contemplativo.',
     parameters: {
       ...fxBase,
-      auraIntensity: 0.52,
-      coreIntensity: 0.62,
-      bloomIntensity: 14,
-      energyPulseSpeed: 0.12,
-      overallAnimationSpeed: 0.22,
-      plasmaIntensity: 0.34,
-      plasmaSpeed: 0.28,
-      particleDensity: 0.26,
-      particleSpeed: 0.22,
+      ...fx01CalmVariant,
     },
   },
   {
@@ -46,15 +43,7 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
     description: 'Energía creciente, anillos más vivos.',
     parameters: {
       ...fxBase,
-      auraIntensity: 0.72,
-      coreIntensity: 0.84,
-      bloomIntensity: 18,
-      energyPulseSpeed: 0.22,
-      overallAnimationSpeed: 0.38,
-      plasmaIntensity: 0.58,
-      plasmaSpeed: 0.46,
-      particleDensity: 0.44,
-      particleSpeed: 0.38,
+      ...fx01AwakeningVariant,
     },
   },
   {
@@ -63,15 +52,7 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
     description: 'Máxima intensidad cinematográfica (FX-01).',
     parameters: {
       ...fxBase,
-      auraIntensity: 0.88,
-      coreIntensity: 0.95,
-      bloomIntensity: 22,
-      energyPulseSpeed: 0.28,
-      overallAnimationSpeed: 0.45,
-      plasmaIntensity: 0.78,
-      plasmaSpeed: 0.36,
-      particleDensity: 0.62,
-      particleSpeed: 0.46,
+      ...fx01RadiantVariant,
     },
   },
   {

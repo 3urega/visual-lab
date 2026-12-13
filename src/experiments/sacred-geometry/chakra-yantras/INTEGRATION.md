@@ -14,7 +14,7 @@
 
 ## Archivos a copiar (tras fase Muladhara)
 
-- `fx/`, `rendering/MuladharaEnergyScene.tsx`, `hooks/useMuladhara*.ts`
+- `fx/chakraEnergyLighting.ts`, `fx/`, `rendering/ChakraEnergyScene.tsx`, hooks energía
 - `presets/muladharaDefinitive.ts`, `fxAssets.ts`
 - Archivo lab (no producto): `geometry/`, visor ILD/GVD, `effects/glowLayers.ts` procedural
 - Excluir: parámetros de overlay de referencia si no aplican en producto

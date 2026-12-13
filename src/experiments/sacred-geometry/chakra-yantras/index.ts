@@ -4,12 +4,22 @@ import { ChakraYantrasComponent } from './Component';
 import { chakraYantrasMeta } from './meta';
 import { muladharaDefinitiveParameters } from './presets/muladharaDefinitive';
 import { muladharaBuiltinPresets } from './presets/muladharaPresets';
+import { svadhisthanaBuiltinPresets } from './presets/svadhisthanaPresets';
 import type { ChakraYantrasParams } from './types';
 
 export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
   ...chakraYantrasMeta,
   defaultParameters: muladharaDefinitiveParameters,
   parameterDefinitions: [
+    {
+      key: 'chakraId',
+      label: 'Programa / chakra',
+      type: 'enum',
+      options: [
+        { value: 'muladhara', label: '1 — Muladhara' },
+        { value: 'svadhisthana', label: '2 — Svadhisthana' },
+      ],
+    },
     {
       key: 'geometrySource',
       label: 'Fuente visual',
@@ -30,6 +40,8 @@ export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
         { value: 'b', label: 'B — ornamental' },
         { value: 'c', label: 'C — ceremonial' },
         { value: 'c2', label: 'C2 — ILD2 refinamiento' },
+        { value: 'emblem', label: 'Emblema (CHAKRA-02)' },
+        { value: 'retouched', label: 'Maestro ILD2' },
       ],
     },
     {
@@ -143,6 +155,14 @@ export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
       step: 0.02,
     },
     {
+      key: 'centerBrightnessScale',
+      label: 'Center brightness scale',
+      type: 'number',
+      min: 0,
+      max: 2,
+      step: 0.05,
+    },
+    {
       key: 'bloomIntensity',
       label: 'Bloom intensity',
       type: 'number',
@@ -199,6 +219,6 @@ export const chakraYantras: VisualExperiment<ChakraYantrasParams> = {
       step: 0.02,
     },
   ],
-  builtinPresets: muladharaBuiltinPresets,
+  builtinPresets: [...muladharaBuiltinPresets, ...svadhisthanaBuiltinPresets],
   Component: ChakraYantrasComponent,
 };

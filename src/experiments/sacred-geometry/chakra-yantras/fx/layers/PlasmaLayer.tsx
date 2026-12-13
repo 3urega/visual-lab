@@ -5,7 +5,7 @@ import type { Uniforms } from '@shopify/react-native-skia';
 import { useSkiaRuntimeEffect } from '@/core/skia/runtimeEffect';
 
 import { MULADHARA_PLASMA_SKSL } from '../shaders/muladharaPlasma.sksl';
-import type { ArtworkLayout } from '../muladharaArtworkLayout';
+import type { ArtworkLayout } from '../chakraArtworkLayout';
 
 type Props = {
   width: number;
@@ -23,7 +23,7 @@ export function PlasmaLayer({
   plasmaIntensity,
   uniforms,
 }: Props) {
-  const effect = useSkiaRuntimeEffect(MULADHARA_PLASMA_SKSL, 'muladhara-plasma');
+  const effect = useSkiaRuntimeEffect(MULADHARA_PLASMA_SKSL, 'chakra-plasma');
 
   if (plasmaIntensity <= 0.01 || !effect || width <= 0 || height <= 0) {
     return null;

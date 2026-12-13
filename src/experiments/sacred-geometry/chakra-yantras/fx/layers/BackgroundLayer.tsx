@@ -3,9 +3,10 @@ import { Blur, Circle, LinearGradient, Rect, RadialGradient, vec } from '@shopif
 type Props = {
   width: number;
   height: number;
+  primaryColor: string;
 };
 
-export function BackgroundLayer({ width, height }: Props) {
+export function BackgroundLayer({ width, height, primaryColor }: Props) {
   const cx = width / 2;
   const cy = height / 2;
   const vignetteR = Math.max(width, height) * 0.72;
@@ -31,7 +32,7 @@ export function BackgroundLayer({ width, height }: Props) {
         <RadialGradient
           c={vec(cx, cy)}
           r={Math.min(width, height) * 0.45}
-          colors={['#3a1018', '#00000000']}
+          colors={[`${primaryColor}30`, '#00000000']}
           positions={[0, 1]}
         />
         <Blur blur={24} />

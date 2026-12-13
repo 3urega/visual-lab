@@ -1,4 +1,6 @@
-# CHAKRA-01 Muladhara — look definitivo (lab)
+# Look definitivo FX (lab)
+
+## CHAKRA-01 Muladhara
 
 **Decisión 2026-12-13:** la vista al **abrir o recargar** el experimento `chakra-yantras` es el acabado aprobado para producto (hasta integración Camino).
 
@@ -20,7 +22,7 @@
 ## Escena
 
 - `geometrySource: energy-fx`
-- `rendering/MuladharaEnergyScene.tsx`
+- `rendering/ChakraEnergyScene.tsx` (`chakraId: muladhara`)
 - FX: iluminación + plasma (evaporación constante) + partículas — ver `FX-01.md`, `FX-02.md`, `FX-03.md`
 
 ## Valores FX (definitivo)
@@ -32,3 +34,18 @@ Presets **Calm / Awakening / Radiant** son variantes de laboratorio; **no** sust
 ## Integración Camino
 
 Usar `muladharaDefinitiveParameters` como baseline al extraer el núcleo (ver `INTEGRATION.md`). No copiar la galería ni el inspector.
+
+---
+
+## CHAKRA-02 Svadhisthana
+
+**Decisión 2026-12-13:** mismo stack FX-01–03 que Muladhara; paleta sacral y perfil de encuadre en `fx/chakraArtworkLayout.ts`.
+
+| Qué | Ruta |
+|-----|------|
+| Parámetros | `presets/svadhisthanaDefinitive.ts` |
+| Preset | `CHAKRA-02 — definitivo` |
+| Keyed Skia | `assets/chakra-yantras/final/svadhisthana-keyed.png` |
+| Perfil layout | `getChakraEnergyLayoutProfile('svadhisthana')` — 6 destellos en pétalos |
+
+Valores numéricos FX: `fx01Defaults` (compartidos). Variantes Calm / Awakening / Radiant en presets `svadhisthana-fx-*`.
