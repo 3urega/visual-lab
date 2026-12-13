@@ -114,8 +114,8 @@
 | **Objetivo** | Filamentos orgánicos rojo/naranja/dorado alrededor del yantra, sin tapar la ilustración |
 | **Código** | `muladharaPlasma.sksl.ts`, `PlasmaLayer`, `useMuladharaPlasmaUniforms` |
 | **Captura** | `CHAKRA-01-FX02.png` (pendiente) |
-| **Evaluación** | Filamentos orgánicos, anillo alrededor del símbolo, coherente con iluminación — OK director |
-| **Decisión** | **Aceptar** — puerta abierta para FX-03 partículas |
+| **Evaluación** | Filamentos orgánicos, anillo alrededor del símbolo, coherente con iluminación — OK director. **Ronda 2:** Radiant — giro cíclico molesto → vapor ascendente lento (shader cartesiano, sin `sin(ángulo)`). |
+| **Decisión** | **Aceptar** (base) — movimiento refinado 2026-12-13, pendiente re-OK si hace falta |
 
 ---
 

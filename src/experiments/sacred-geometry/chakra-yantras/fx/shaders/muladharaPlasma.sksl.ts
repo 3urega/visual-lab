@@ -1,4 +1,4 @@
-/** FX-02 — filamentos de plasma orgánicos alrededor del yantra (SkSL). */
+/** FX-02 — vapor lento (humo que se evapora, sin giro cíclico). */
 export const MULADHARA_PLASMA_SKSL = `
 uniform float iTime;
 uniform vec2 iResolution;
@@ -37,36 +37,44 @@ float fbm(vec2 p) {
 vec4 main(vec2 fragCoord) {
   vec2 uv = (fragCoord - iCenter) / max(iArtRadius, 1.0);
   float r = length(uv);
-  float ang = atan(uv.y, uv.x);
 
-  float t = iTime * max(iSpeed, 0.02);
-  float n = fbm(vec2(ang * 1.8, r * 2.6 - t * 0.35) + vec2(t * 0.1, 0.0));
-  float warp = fbm(uv * 2.2 + vec2(t * 0.12, -t * 0.08));
+  float t = iTime * max(iSpeed, 0.006) * 0.42;
+
+  float sway = (fbm(uv * 1.35 + vec2(t * 0.022, 0.0)) - 0.5) * 0.14 * iTurbulence;
+  vec2 drift = vec2(sway, -t * 0.11 - r * 0.028);
+  vec2 p = uv + drift;
+
+  float warp = fbm(p * 2.0 + vec2(t * 0.018, t * 0.014));
+  float riseShear = fbm(vec2(p.x * 1.5 + warp * 0.35, p.y * 2.4 - t * 0.09));
 
   float fil = 0.0;
-  for (int k = 0; k < 5; k++) {
+  for (int k = 0; k < 4; k++) {
     float fk = float(k);
-    float arms = 2.8 + fk * 0.55;
-    float phase = t * (0.65 + fk * 0.12) + n * 3.2 + warp * iTurbulence * 4.0;
-    float strand = sin(ang * arms + phase + sin(r * 3.5 - t) * 0.9);
-    float radial = sin(r * (7.0 + fk) - t * 1.35 + warp * 2.0);
-    float band = smoothstep(0.42, 0.98, abs(strand));
-    float pulse = 0.45 + 0.55 * smoothstep(-0.15, 0.85, radial);
-    fil += band * pulse * (0.14 + 0.07 * fk);
+    vec2 q = p * (1.15 + fk * 0.28);
+    q += vec2(fk * 0.85, -t * (0.045 + fk * 0.012));
+    q.x += warp * (0.22 + fk * 0.06);
+
+    float layer = fbm(q + vec2(riseShear * 0.65, -t * 0.035));
+    float soft = smoothstep(0.48, 0.64, layer) * (1.0 - smoothstep(0.64, 0.82, layer));
+    float wisp = soft * (0.26 - fk * 0.05);
+    fil += wisp;
   }
 
-  float ring = smoothstep(0.2, 0.32, r) * (1.0 - smoothstep(0.7, 0.98, r));
-  float coreCouple = smoothstep(0.32, 0.48, r) * (0.65 + 0.35 * sin(t * 1.7 + ang * 2.0));
-  fil *= ring * coreCouple;
+  float ring = smoothstep(0.18, 0.3, r) * (1.0 - smoothstep(0.66, 0.96, r));
+  float lift = 0.68 + 0.32 * smoothstep(-0.25, 0.62, uv.y);
+  float breathe = 0.86 + 0.14 * riseShear;
+
+  fil *= ring * lift * breathe;
+  fil *= smoothstep(0.0, 0.11, r);
 
   vec3 crimson = vec3(0.92, 0.14, 0.12);
   vec3 amber = vec3(1.0, 0.45, 0.12);
   vec3 gold = vec3(1.0, 0.78, 0.32);
-  float heat = clamp(fil * 1.35 + n * 0.25, 0.0, 1.0);
-  vec3 col = mix(crimson, amber, smoothstep(0.15, 0.65, heat));
-  col = mix(col, gold, smoothstep(0.55, 0.95, heat) * 0.75);
+  float heat = clamp(fil * 1.25 + riseShear * 0.18, 0.0, 1.0);
+  vec3 col = mix(crimson, amber, smoothstep(0.12, 0.62, heat));
+  col = mix(col, gold, smoothstep(0.5, 0.92, heat) * 0.65);
 
-  float alpha = fil * iIntensity * (0.55 + warp * 0.35);
+  float alpha = fil * iIntensity * (0.5 + warp * 0.28);
   alpha *= smoothstep(0.0, 0.12, r);
 
   return vec4(col * alpha, alpha);

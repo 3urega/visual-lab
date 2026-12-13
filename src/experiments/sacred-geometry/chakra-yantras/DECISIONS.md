@@ -62,6 +62,7 @@ Formato: **aceptada** | **revisable** | **descartada** — con fecha y motivo br
 | 2026-12-13 | `final/muladhara.png` desde maestro C2 alpha | Aceptada | No editar JPG maestro |
 | 2026-12-13 | FX-01 Skia sobre PNG keyed; capas separadas | Aceptada | `FX-01.md` |
 | 2026-12-13 | FX-02 plasma SkSL anular alrededor del artwork | Aceptada | Validado por dirección; `FX-02.md` |
+| 2026-12-13 | FX-02 movimiento: vapor lento ascendente (no giro polar) | Aceptada | Refinamiento post-Radiant; mismo FX-02 |
 
 ## Descartadas (objetivo artístico Muladhara)
 

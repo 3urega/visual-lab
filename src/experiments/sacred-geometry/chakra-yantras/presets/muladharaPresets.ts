@@ -78,7 +78,7 @@ export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
       energyPulseSpeed: 0.28,
       overallAnimationSpeed: 0.45,
       plasmaIntensity: 0.78,
-      plasmaSpeed: 0.55,
+      plasmaSpeed: 0.36,
       particleDensity: 0.58,
       particleSpeed: 0.5,
     },

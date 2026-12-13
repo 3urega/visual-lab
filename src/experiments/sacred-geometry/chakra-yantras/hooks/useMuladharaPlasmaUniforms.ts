@@ -32,7 +32,7 @@ export function useMuladharaPlasmaUniforms({
     'worklet';
     const t = paused ? 0 : clock.value / 1000;
     const speed =
-      plasmaSpeed * (0.35 + overallAnimationSpeed * 0.65) * (0.85 + breath.value * 0.25);
+      plasmaSpeed * (0.14 + overallAnimationSpeed * 0.32) * (0.94 + breath.value * 0.08);
     return {
       iTime: t,
       iResolution: [width, height],
