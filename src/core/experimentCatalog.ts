@@ -1,6 +1,7 @@
 import type { ExperimentFamily } from './Experiment';
 import type { PortabilityStatus } from './portability';
 import { foundationPulseMeta } from '@/experiments/foundation/foundation-pulse/meta';
+import { chakraYantrasMeta } from '@/experiments/sacred-geometry/chakra-yantras/meta';
 import { cosmicMandalaMeta } from '@/experiments/sacred-geometry/cosmic-mandala/meta';
 import { auroraFieldsMeta } from '@/experiments/shaders/aurora-fields/meta';
 import { energyOrbMeta } from '@/experiments/shaders/energy-orb/meta';
@@ -25,6 +26,7 @@ const catalog: ExperimentMeta[] = [
   auroraFieldsMeta,
   hybridVisualEffectsMeta,
   liquidGlassLensMeta,
+  chakraYantrasMeta,
   cosmicMandalaMeta,
   foundationPulseMeta,
   mandalaRotationMeta,

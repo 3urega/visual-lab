@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ExperimentInspector } from '@/components/ExperimentInspector';
@@ -9,6 +9,7 @@ import type { VisualExperiment } from '@/core/Experiment';
 import { getExperimentMetaById } from '@/core/experimentCatalog';
 import { loadExperiment } from '@/core/loadExperiment';
 import type { BuiltinPreset } from '@/core/presets';
+import { useCanvasKitReady } from '@/core/skia/canvasKitReady';
 import { useFrameMetrics } from '@/hooks/useFrameMetrics';
 import { theme } from '@/theme';
 
@@ -21,6 +22,7 @@ function navigateToGallery() {
 }
 
 export default function ExperimentDetailScreen() {
+  const canvasKitReady = useCanvasKitReady();
   const { id } = useLocalSearchParams<{ id: string }>();
   const experimentId = typeof id === 'string' ? id : '';
   const meta = getExperimentMetaById(experimentId);
@@ -79,8 +81,21 @@ export default function ExperimentDetailScreen() {
   }
 
   const { Component, name } = experiment ?? {};
+  const geometrySource = parameters?.geometrySource;
+  const chakraNonSkiaPreview =
+    experimentId === 'chakra-yantras' &&
+    (geometrySource === 'svg-variant' ||
+      geometrySource === 'svg-compare' ||
+      geometrySource === 'art-compare' ||
+      geometrySource === 'art-concept');
+  const skiaSurfaceReady = Platform.OS !== 'web' || canvasKitReady || chakraNonSkiaPreview;
   const isReady = Boolean(
-    experiment && Component && parameters && layout.width > 0 && layout.height > 0,
+    experiment &&
+      Component &&
+      parameters &&
+      layout.width > 0 &&
+      layout.height > 0 &&
+      skiaSurfaceReady,
   );
 
   return (

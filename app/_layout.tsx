@@ -5,11 +5,13 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { theme } from '@/theme';
 
 export default function RootLayout() {
   return (
+    <SafeAreaProvider>
     <GestureHandlerRootView style={styles.root}>
       <StatusBar style="light" />
       <Stack
@@ -23,6 +25,7 @@ export default function RootLayout() {
         <Stack.Screen name="experiment/[id]" />
       </Stack>
     </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }
 

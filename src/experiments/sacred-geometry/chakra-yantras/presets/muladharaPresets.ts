@@ -1,0 +1,140 @@
+import type { BuiltinPreset } from '@/core/presets';
+
+import type { ChakraYantrasParams } from '../types';
+
+export const muladharaBaseParameters: ChakraYantrasParams = {
+  chakraId: 'muladhara',
+  geometrySource: 'art-concept',
+  artConcept: 'c2',
+  artAssetKind: 'isolated',
+  svgCompareSet: 'c-refine',
+  svgVariant: 'c1',
+  svgPreviewScale: 1,
+  showReferenceOverlay: false,
+  referenceMode: 'seven-lineup',
+  referenceOpacity: 0.48,
+  geometryScale: 0.96,
+  petalLength: 0.26,
+  squareSize: 0.18,
+  ringThickness: 0.042,
+  geometryOnly: true,
+  glowIntensity: 0,
+  breathSpeed: 0,
+  primaryColor: '#c41e3a',
+  goldColor: '#f0c878',
+  paused: true,
+};
+
+export const muladharaBuiltinPresets: BuiltinPreset<ChakraYantrasParams>[] = [
+  {
+    id: 'ild-compare-isolated',
+    name: 'ILD — comparar A/B/C (aislado)',
+    description: 'Image-led Design — conceptos artísticos, símbolo aislado.',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-compare',
+      artAssetKind: 'isolated',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'ild-compare-ambient',
+    name: 'ILD — comparar A/B/C (acabado)',
+    description: 'Referencia de acabado ambiental (no es geometría fuente).',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-compare',
+      artAssetKind: 'ambient',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'ild-concept-a',
+    name: 'ILD — concepto A',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-concept',
+      artConcept: 'a',
+      artAssetKind: 'isolated',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'ild-concept-b',
+    name: 'ILD — concepto B',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-concept',
+      artConcept: 'b',
+      artAssetKind: 'isolated',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'ild-concept-c',
+    name: 'ILD — concepto C',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-concept',
+      artConcept: 'c',
+      artAssetKind: 'isolated',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'ild-concept-c2',
+    name: 'ILD2 — C2 refinamiento',
+    description: 'CHAKRA-01-ILD2 — dirección C + ornamentación B.',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'art-concept',
+      artConcept: 'c2',
+      artAssetKind: 'isolated',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'muladhara-sculpt',
+    name: 'G1 — procedural sculpt',
+    description: 'CHAKRA-01-G1 — geometría Skia procedural (baseline).',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'procedural',
+      geometryOnly: true,
+      showReferenceOverlay: false,
+    },
+  },
+  {
+    id: 'muladhara-soft-glow',
+    name: 'Muladhara soft glow',
+    description: 'Halos más amplios, respiración lenta.',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometryOnly: false,
+      glowIntensity: 18,
+      breathSpeed: 0.22,
+      referenceOpacity: 0.35,
+      showReferenceOverlay: false,
+      paused: false,
+    },
+  },
+  {
+    id: 'compare-lineup',
+    name: 'Compare seven lineup',
+    description: 'Overlay de la línea de siete para paleta global.',
+    parameters: {
+      ...muladharaBaseParameters,
+      geometrySource: 'procedural',
+      geometryOnly: false,
+      showReferenceOverlay: true,
+      referenceMode: 'seven-lineup',
+      referenceOpacity: 0.5,
+    },
+  },
+];

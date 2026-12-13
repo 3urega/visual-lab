@@ -16,6 +16,10 @@ export async function loadExperiment(
       const module = await import('@/experiments/sacred-geometry/cosmic-mandala');
       return module.cosmicMandala as unknown as VisualExperiment<Record<string, unknown>>;
     }
+    case 'chakra-yantras': {
+      const module = await import('@/experiments/sacred-geometry/chakra-yantras');
+      return module.chakraYantras as unknown as VisualExperiment<Record<string, unknown>>;
+    }
     case 'liquid-glass-lens': {
       const module = await import('@/experiments/shaders/liquid-glass-lens');
       return module.liquidGlassLens as unknown as VisualExperiment<Record<string, unknown>>;

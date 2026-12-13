@@ -1,0 +1,17 @@
+---
+description: Visual Lab Workshop — memoria y fases de experimentos
+alwaysApply: true
+---
+
+# Workshop
+
+Al trabajar en **experimentos visuales** de este repo:
+
+1. **Inicio:** Lee [`docs/workshop/STATE.md`](../../docs/workshop/STATE.md) y el `TODO.md` del experimento activo (bajo `src/experiments/.../`).
+2. **Alcance:** Ejecuta la ficha en `ITERATIONS.md`; no rediseñes el símbolo sin brief. No cambies de **fase** (Geometría → Material → Iluminación → Movimiento → Integración) sin decisión **aceptar** en la iteración anterior.
+3. **Puerta:** Si necesitas tocar una fase anterior, regístralo en `DECISIONS.md` y actualiza `STATE.md`.
+4. **Fin de sesión** (si hubo cambios en el experimento): Actualiza `STATE.md`, `ITERATIONS.md` (evaluación/captura/decisión), `DECISIONS.md` si aplica, y `TODO.md` con una sola siguiente acción.
+5. **Referencias:** no raster de `references/` en el render salvo composición explícita; capturas de iteración = solo geometría/código.
+6. **Camino:** `INTEGRATION.md` es extracción a producto; `EXPERIMENT.md`, `DESIGN-BRIEF.md`, `ITERATIONS.md`, `DECISIONS.md` y `TODO.md` son memoria del lab.
+
+Protocolo completo: [`WORKSHOP.md`](../../WORKSHOP.md). Android First sigue en `AGENTS.md`.

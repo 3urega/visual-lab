@@ -1,5 +1,7 @@
-import { Skia, type SkRuntimeEffect } from '@shopify/react-native-skia';
+import type { SkRuntimeEffect } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
+
+import { tryCompileRuntimeEffect } from '@/core/skia/runtimeEffect';
 
 import { COSMIC_HYBRID_SKSL } from '../shaders/cosmicHybrid.sksl';
 import { COSMIC_PROCEDURAL_SKSL } from '../shaders/cosmicProcedural.sksl';
@@ -11,40 +13,46 @@ export type CosmicEffects = {
   hybrid: SkRuntimeEffect | null;
 };
 
+const EMPTY_EFFECTS: CosmicEffects = {
+  procedural: null,
+  textured: null,
+  hybrid: null,
+};
+
 function compileAll(): CosmicEffects {
-  const procedural = Skia.RuntimeEffect.Make(COSMIC_PROCEDURAL_SKSL);
-  const textured = Skia.RuntimeEffect.Make(COSMIC_TEXTURED_SKSL);
-  const hybrid = Skia.RuntimeEffect.Make(COSMIC_HYBRID_SKSL);
-  if (__DEV__) {
-    if (!procedural) console.error('[hybrid-visual-effects] procedural compile failed');
-    if (!textured) console.error('[hybrid-visual-effects] textured compile failed');
-    if (!hybrid) console.error('[hybrid-visual-effects] hybrid compile failed');
-  }
-  return { procedural, textured, hybrid };
+  return {
+    procedural: tryCompileRuntimeEffect(COSMIC_PROCEDURAL_SKSL, 'hybrid-procedural'),
+    textured: tryCompileRuntimeEffect(COSMIC_TEXTURED_SKSL, 'hybrid-textured'),
+    hybrid: tryCompileRuntimeEffect(COSMIC_HYBRID_SKSL, 'hybrid-hybrid'),
+  };
+}
+
+function isComplete(effects: CosmicEffects): boolean {
+  return Boolean(effects.procedural && effects.textured && effects.hybrid);
 }
 
 export function useCosmicEffects(): CosmicEffects {
-  const [effects, setEffects] = useState<CosmicEffects>(() => compileAll());
+  const [effects, setEffects] = useState<CosmicEffects>(EMPTY_EFFECTS);
 
   useEffect(() => {
-    if (effects.procedural && effects.textured && effects.hybrid) {
+    if (isComplete(effects)) {
       return;
     }
     let cancelled = false;
     let attempts = 0;
-    const tryCompile = () => {
+    const attempt = () => {
       if (cancelled || attempts > 120) {
         return;
       }
       attempts += 1;
       const next = compileAll();
-      if (next.procedural && next.textured && next.hybrid) {
+      if (isComplete(next)) {
         setEffects(next);
         return;
       }
-      requestAnimationFrame(tryCompile);
+      requestAnimationFrame(attempt);
     };
-    tryCompile();
+    attempt();
     return () => {
       cancelled = true;
     };

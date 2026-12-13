@@ -1,44 +1,15 @@
-import { Skia, type SkRuntimeEffect } from '@shopify/react-native-skia';
-import { useEffect, useState } from 'react';
+import type { SkRuntimeEffect } from '@shopify/react-native-skia';
+
+import { tryCompileRuntimeEffect, useSkiaRuntimeEffect } from '@/core/skia/runtimeEffect';
 
 import { ENERGY_ORB_SKSL } from '../shaders/energyOrb.sksl';
 
+const LOG_TAG = 'energy-orb';
+
 export function compileEnergyOrbRuntimeEffect(): SkRuntimeEffect | null {
-  const effect = Skia.RuntimeEffect.Make(ENERGY_ORB_SKSL);
-  if (!effect && __DEV__) {
-    console.error('[energy-orb] Skia.RuntimeEffect.Make failed');
-  }
-  return effect;
+  return tryCompileRuntimeEffect(ENERGY_ORB_SKSL, LOG_TAG);
 }
 
 export function useEnergyOrbRuntimeEffect(): SkRuntimeEffect | null {
-  const [effect, setEffect] = useState<SkRuntimeEffect | null>(() =>
-    compileEnergyOrbRuntimeEffect(),
-  );
-
-  useEffect(() => {
-    if (effect) {
-      return;
-    }
-    let cancelled = false;
-    let attempts = 0;
-    const tryCompile = () => {
-      if (cancelled || attempts > 120) {
-        return;
-      }
-      attempts += 1;
-      const next = compileEnergyOrbRuntimeEffect();
-      if (next) {
-        setEffect(next);
-        return;
-      }
-      requestAnimationFrame(tryCompile);
-    };
-    tryCompile();
-    return () => {
-      cancelled = true;
-    };
-  }, [effect]);
-
-  return effect;
+  return useSkiaRuntimeEffect(ENERGY_ORB_SKSL, LOG_TAG);
 }

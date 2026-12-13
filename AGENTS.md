@@ -26,6 +26,12 @@ npm run android   # validación portable
 npm run web       # iteración rápida
 ```
 
+## Workshop (experimentos en evolución)
+
+[`WORKSHOP.md`](WORKSHOP.md) · estado actual [`docs/workshop/STATE.md`](docs/workshop/STATE.md)
+
+Iteraciones, brief y decisiones viven en `src/experiments/<familia>/<id>/` (`EXPERIMENT.md`, `DESIGN-BRIEF.md`, `ITERATIONS.md`, `DECISIONS.md`, `TODO.md`). Al cerrar sesión, actualizar memoria; no avanzar de fase sin aceptar la anterior.
+
 ## Añadir experimento
 
 [`docs/ADDING_AN_EXPERIMENT.md`](docs/ADDING_AN_EXPERIMENT.md)

@@ -7,6 +7,7 @@ Actualizar al validar en Android o al cambiar dependencias.
 | `foundation-pulse` | Portable | Skia + Reanimated | Pendiente | Stub mínimo; bajo riesgo |
 | `mandala-rotation` | Portable | Skia + Reanimated | Pendiente | Geometría 2D |
 | `cosmic-mandala` | Portable | Skia | Pendiente | Capas vectoriales |
+| `chakra-yantras` | Adaptable | Skia + Reanimated + react-native-svg (preview GVD) | Pendiente | Muladhara GVD; Skia nativo tras aprobación SVG |
 | `energy-orb` | Portable | Skia SkSL + Reanimated | Pendiente | `notifyChange` para web; patrón válido en nativo |
 | `aurora-fields` | Adaptable | SkSL fullscreen | Pendiente | Coste GPU; verificar shader compile + pan en físico |
 | `liquid-glass-lens` | Adaptable | SkSL + ImageShader | Pendiente | Backdrop rasterizado; gestos |

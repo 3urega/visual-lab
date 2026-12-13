@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g id="yantra" fill="none" stroke="#d62839" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <circle id="ring-outer" cx="256" cy="256" r="198" />
+    <circle id="ring-inner" cx="256" cy="256" r="180" />
+    <g id="petals">
+      <g transform="rotate(0 256 256)">
+        <path id="petal-master" d="M 342 256 C 355 218 395 198 448 256 C 395 318 355 294 342 256 Z" />
+      </g>
+      <g transform="rotate(90 256 256)">
+        <path d="M 342 256 C 355 218 395 198 448 256 C 395 318 355 294 342 256 Z" />
+      </g>
+      <g transform="rotate(180 256 256)">
+        <path d="M 342 256 C 355 218 395 198 448 256 C 395 318 355 294 342 256 Z" />
+      </g>
+      <g transform="rotate(270 256 256)">
+        <path d="M 342 256 C 355 218 395 198 448 256 C 395 318 355 294 342 256 Z" />
+      </g>
+    </g>
+    <circle id="disk" cx="256" cy="256" r="96" stroke-width="2.4" />
+    <path id="square" d="M 188 188 H 324 V 324 H 188 Z" />
+    <path id="triangle" d="M 256 298 L 200 210 L 312 210 Z" />
+    <circle id="bindu" cx="256" cy="250" r="7" stroke-width="1.8" />
+  </g>
+</svg>

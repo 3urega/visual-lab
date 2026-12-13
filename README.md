@@ -4,6 +4,8 @@ Laboratorio de **preproducción visual** para Camino de Conciencia: **Expo**, **
 
 **Política de portabilidad:** [`docs/PORTABILITY-POLICY.md`](docs/PORTABILITY-POLICY.md) · Registro: [`docs/PORTABILITY-REGISTER.md`](docs/PORTABILITY-REGISTER.md) · Integración en Camino: [`docs/INTEGRATING-INTO-CAMINO.md`](docs/INTEGRATING-INTO-CAMINO.md)
 
+**Taller de experimentos:** [`WORKSHOP.md`](WORKSHOP.md) · estado: [`docs/workshop/STATE.md`](docs/workshop/STATE.md)
+
 ## Estado: Fase A (MVP 0.1)
 
 - Repositorio y scaffold con **development build**
@@ -85,7 +87,9 @@ npm run dev
 | Comando | Uso |
 |---------|-----|
 | `npm run android` | `expo run:android` — build + instalación en dispositivo/emulador |
-| `npm run dev` | Metro con dev client |
+| `npm run dev` | Metro con dev client (Android: escanea QR / USB; web: pulsa **`w`** en la terminal) |
+| `npm run dev:web` | Igual que `dev` pero abre el navegador al arrancar |
+| `npm run dev:clear` | `dev` con caché Metro limpia (tras cambios en `metro.config.js` o Skia web) |
 | `npm run typecheck` | `tsc --noEmit` |
 
 ## Arquitectura (resumen)
