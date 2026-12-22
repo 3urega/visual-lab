@@ -4,9 +4,9 @@
 
 | Campo | Valor |
 |--------|--------|
-| **Experimento activo (lab)** | `chakra-yantras` + inicio **CMS-01** |
-| **Fase** | CMS-B0 código cerrado · **puerta Android pendiente** |
-| **Última decisión** | CMS-B0 worklets + HUD (revisar hasta físico) |
+| **Experimento activo (lab)** | **CMS-01** — `chakra-motion-runtime` + `chakra-yantras` |
+| **Fase** | CMS-B1 implementado (revisar) · CMS-B0 Android pendiente |
+| **Última decisión** | B1 runtime + escena sonda en galería familia Movimiento |
 
 ## Cerrado
 
@@ -23,8 +23,8 @@
 
 - Spec aprobada: [`docs/CHAKRA-MOTION-SYSTEM-01.md`](../CHAKRA-MOTION-SYSTEM-01.md)
 - **CMS-B0:** implementado en repo; iteración **revisar** hasta Android (ver `ITERATIONS.md` CMS-B0)
-- **Siguiente tras aceptar B0:** `CMS-B1` (andamiaje `chakra-motion/` + reloj de escena)
+- **CMS-B1:** `src/experiments/motion/chakra-motion/` + galería `chakra-motion-runtime` (iteración **revisar**)
 
 ## Siguiente acción (una)
 
-Conectar Android físico → `npm run android` (o build release) → presets definitivo Muladhara/Svadhisthana 60 s + capturas `CMS-B0-*` → marcar CMS-B0 **aceptar** y abrir CMS-B1.
+Probar **Chakra Motion — runtime** (`npm run web` o Android): pausa 10 s, cambio de `speed`, Reiniciar/Omitir → captura `CMS-B1-runtime.png` y anotar en `chakra-motion/ITERATIONS.md`. En paralelo: cerrar CMS-B0 en físico si aún no está.

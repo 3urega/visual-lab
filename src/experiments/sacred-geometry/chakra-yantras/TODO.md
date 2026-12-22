@@ -23,4 +23,4 @@ Actualizado: 2026-12-22
 
 ## No hacer sin decisión
 
-- [ ] Manipura · integración Camino · CMS-B1
+- [ ] Manipura · integración Camino

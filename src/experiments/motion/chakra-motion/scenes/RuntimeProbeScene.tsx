@@ -1,5 +1,4 @@
-import { Canvas, Circle, Group, Path, Skia } from '@shopify/react-native-skia';
-import { useMemo } from 'react';
+import { Canvas, Circle, Group } from '@shopify/react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import type { ChakraMotionProfile } from '../profiles/types';
@@ -22,19 +21,18 @@ export function RuntimeProbeScene({ width, height, clock, progress, profile }: P
   const probeX = useDerivedValue(() => cx + Math.cos(orbitAngle.value) * orbitR);
   const probeY = useDerivedValue(() => cy + Math.sin(orbitAngle.value) * orbitR * 0.72);
 
-  const arcPath = useMemo(() => Skia.Path.Make(), []);
+  const trackR = orbitR * 1.12;
 
-  const progressPath = useDerivedValue(() => {
+  const progressMarkerX = useDerivedValue(() => {
     const p = Math.min(1, Math.max(0, progress.value));
-    const r = orbitR * 1.12;
-    const start = -Math.PI / 2;
-    const sweep = p * Math.PI * 2;
-    const path = Skia.Path.Make();
-    if (p <= 0.001) {
-      return path;
-    }
-    path.addArc({ x: cx - r, y: cy - r, width: r * 2, height: r * 2 }, (start * 180) / Math.PI, (sweep * 180) / Math.PI);
-    return path;
+    const angle = -Math.PI / 2 + p * Math.PI * 2;
+    return cx + Math.cos(angle) * trackR;
+  });
+
+  const progressMarkerY = useDerivedValue(() => {
+    const p = Math.min(1, Math.max(0, progress.value));
+    const angle = -Math.PI / 2 + p * Math.PI * 2;
+    return cy + Math.sin(angle) * trackR;
   });
 
   const pulseR = useDerivedValue(() => {
@@ -53,13 +51,21 @@ export function RuntimeProbeScene({ width, height, clock, progress, profile }: P
   return (
     <Canvas style={{ width, height, backgroundColor: background[1] }}>
       <Circle cx={cx} cy={cy} r={orbitR * 1.2} color={background[0]} opacity={0.55} />
-      <Path path={progressPath} style="stroke" strokeWidth={3} color={bright} opacity={0.85} />
+      <Circle
+        cx={cx}
+        cy={cy}
+        r={trackR}
+        style="stroke"
+        strokeWidth={3}
+        color={bright}
+        opacity={0.35}
+      />
+      <Circle cx={progressMarkerX} cy={progressMarkerY} r={5} color={bright} opacity={0.95} />
       <Group>
         <Circle cx={cx} cy={cy} r={pulseR} color={deep} opacity={0.35} />
         <Circle cx={probeX} cy={probeY} r={8} color={highlight} opacity={0.95} />
         <Circle cx={probeX} cy={probeY} r={14} color={bright} opacity={0.35} />
       </Group>
-      {arcPath}
     </Canvas>
   );
 }

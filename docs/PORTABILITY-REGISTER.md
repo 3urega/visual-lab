@@ -12,6 +12,7 @@ Actualizar al validar en Android o al cambiar dependencias.
 | `aurora-fields` | Adaptable | SkSL fullscreen | Pendiente | Coste GPU; verificar shader compile + pan en físico |
 | `liquid-glass-lens` | Adaptable | SkSL + ImageShader | Pendiente | Backdrop rasterizado; gestos |
 | `hybrid-visual-effects` | Adaptable | SkSL + texturas PNG | Pendiente | 3 effects; assets NASA CC0 |
+| `chakra-motion-runtime` | Adaptable | Skia + Reanimated + Worklets | Pendiente | CMS-01; acopla `chakra-yantras` vía adapter |
 
 Leyenda **Android físico:** «Validado» solo tras prueba documentada en el `INTEGRATION.md` del experimento.
 

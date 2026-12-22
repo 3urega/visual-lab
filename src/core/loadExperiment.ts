@@ -38,6 +38,10 @@ export async function loadExperiment(
         Record<string, unknown>
       >;
     }
+    case 'chakra-motion-runtime': {
+      const module = await import('@/experiments/motion/chakra-motion');
+      return module.chakraMotionRuntime as unknown as VisualExperiment<Record<string, unknown>>;
+    }
     default:
       return undefined;
   }

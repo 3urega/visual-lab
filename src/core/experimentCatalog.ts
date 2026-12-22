@@ -8,6 +8,7 @@ import { energyOrbMeta } from '@/experiments/shaders/energy-orb/meta';
 import { hybridVisualEffectsMeta } from '@/experiments/shaders/hybrid-visual-effects/meta';
 import { liquidGlassLensMeta } from '@/experiments/shaders/liquid-glass-lens/meta';
 import { mandalaRotationMeta } from '@/experiments/sacred-geometry/mandala-rotation/meta';
+import { chakraMotionRuntimeMeta } from '@/experiments/motion/chakra-motion/meta';
 
 export type ExperimentMeta = {
   id: string;
@@ -30,6 +31,7 @@ const catalog: ExperimentMeta[] = [
   cosmicMandalaMeta,
   foundationPulseMeta,
   mandalaRotationMeta,
+  chakraMotionRuntimeMeta,
 ];
 
 if (__DEV__) {
