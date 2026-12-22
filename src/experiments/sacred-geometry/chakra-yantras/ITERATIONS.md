@@ -158,3 +158,18 @@
 | **Presets** | `CHAKRA-02 — definitivo`, `svadhisthana-fx-calm/awakening/radiant` |
 | **Captura** | `CHAKRA-02-FX-definitivo.png` (pendiente Android) |
 | **Decisión** | **Aceptar** en lab — validar en dispositivo cuando convenga |
+
+---
+
+## CMS-B0 — Base Android (CHAKRA-MOTION-SYSTEM-01)
+
+| Campo | Valor |
+|--------|--------|
+| **Fase** | Integración (puerta técnica previa a CMS-B1) |
+| **Objetivo** | Corregir worklets en iluminación FX; HUD sin re-render del experimento; línea base Android |
+| **Modificado** | `fx/chakraEnergyLighting.ts` (`'worklet'`), `useFrameMetrics` / `useUiFrameMetrics`, `PerformanceHud`, `docs/PORTABILITY-REGISTER.md`, `docs/INTEGRATING-INTO-CAMINO.md` |
+| **No tocar** | Presets, shaders, look definitivo, pausa actual (`paused`) — reloj en CMS-B1 |
+| **Captura** | `assets/chakra-motion/screenshots/CMS-B0-*.png` — **pendiente** |
+| **Evaluación** | `npm run typecheck` OK. Build Gradle `assembleRelease` iniciado en Windows: falló por límite de ruta (`MAX_PATH`) en caché sandbox de Cursor + sin dispositivo/emulador para `expo run:android`. |
+| **Línea base** | Pendiente: modelo Android, 60 s Muladhara + Svadhisthana (definitivo), HUD JS + UI thread |
+| **Decisión** | **Revisar** — código listo; **no aceptar** hasta validación física A1–A4 y baseline anotada |

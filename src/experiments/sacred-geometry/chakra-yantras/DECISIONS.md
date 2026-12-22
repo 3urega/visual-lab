@@ -72,6 +72,8 @@ Formato: **aceptada** | **revisable** | **descartada** — con fecha y motivo br
 | 2026-12-13 | CHAKRA-02 paridad FX-01–03 (plasma/partículas + perfil 6 pétalos) | Aceptada | `chakraArtworkLayout`, presets `svadhisthana-fx-*` |
 | 2026-12-13 | Keyed con fondo transparente (estándar 7 chakras) | Aceptada | `KEYING.md`; `key-muladhara` + decontaminación bordes |
 | 2026-12-13 | Svadhisthana — damero del PNG cliente no es alpha | Aceptada | `isFakeCheckerboardBackground`; lab usa `svadhisthana-keyed.png` |
+| 2026-12-22 | CMS-B0 — `'worklet'` en `chakraEnergyLighting.ts` | Aceptada | Paridad con Camino; evita error en `useDerivedValue` en Android |
+| 2026-12-22 | CMS-B0 — HUD métricas en `PerformanceHud` (JS + UI, 500 ms) | Aceptada | No re-renderiza pantalla experimento; ver `frameMetricsUtils.ts` |
 
 ## Descartadas (objetivo artístico Muladhara)
 

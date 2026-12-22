@@ -6,8 +6,8 @@ Completar tras probar en **Android físico**.
 
 | Campo | Valor |
 |-------|-------|
-| Fecha | 2025-12-10 |
-| Máquina de build | Windows (agente Cursor) |
+| Fecha | 2026-12-22 (actualizado CMS-B0) |
+| Máquina de build | Windows — `JAVA_HOME` Android Studio JBR 17 |
 | `expo` | ~58.1.2 (`package-lock` generado en scaffold) |
 | Dispositivo Android (modelo) | **No conectado en entorno del agente** |
 | Versión Android | — |
@@ -16,7 +16,7 @@ Completar tras probar en **Android físico**.
 
 - [ ] **A1** — Dev build instala y arranca sin crash nativo (Skia + Reanimated)
 - [ ] **A2** — Foundation Pulse anima de forma estable ≥ 30 s
-- [ ] **A3** — HUD muestra intervalo JS (avg / p95) sin etiquetar como “Skia FPS”
+- [ ] **A3** — HUD muestra intervalo JS + UI thread (avg / p95); hint “no Skia FPS” (implementado CMS-B0, validar en físico)
 - [ ] **A4** — Navegación galería → detalle → atrás
 - [x] **A5** — `npm run typecheck` y `npx expo install --check` OK (`expo-doctor` 20/20)
 
@@ -35,8 +35,9 @@ Completar tras probar en **Android físico**.
 - Capturas / enlaces:
 - Decisión: ¿Continuar con Fase B?
 
-## CI / agente
+## CI / agente (2026-12-22 — CMS-B0)
 
-- `expo prebuild` completó y generó `android/` correctamente.
-- `npm run android` falló: *No Android connected device found*; `adb` no está en PATH del agente y no hay emulador arrancable (`emulator ENOENT`).
-- **Acción en tu máquina:** conectar el dispositivo físico, USB debugging, `npm run android` desde `visual-lab/`, completar A1–A4 y marcar este informe.
+- `npm run typecheck` OK tras CMS-B0.
+- `expo run:android --variant release` — sin dispositivo ni emulador (`adb devices` vacío).
+- `android/gradlew assembleRelease` — compilación nativa avanzó; falló en CMake/Ninja por **ruta > 260 caracteres** (caché Gradle bajo `%TEMP%\cursor-sandbox-cache\…`). En build local, usar `GRADLE_USER_HOME` corto o habilitar rutas largas en Windows.
+- **Acción:** conectar móvil, `adb devices`, `npm run android` desde `visual-lab/`, completar A1–A4, baseline chakra-yantras (CMS-B0).

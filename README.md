@@ -97,7 +97,7 @@ npm run dev
 - `app/` — Expo Router (galería, `experiment/[id]`)
 - `src/core/` — contrato, registry, tipos de preset
 - `src/experiments/` — experimentos autocontenidos
-- `src/hooks/useFrameMetrics.ts` — intervalo entre frames en hilo JS
+- `src/hooks/useFrameMetrics.ts` / `useUiFrameMetrics.ts` — métricas JS + UI (HUD; no GPU)
 
 ## Añadir un experimento
 
