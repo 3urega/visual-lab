@@ -34,6 +34,7 @@ export function coreVolumetricOpacity(
   coreIntensity: number,
   centerBrightnessScale: number,
 ): number {
+  'worklet';
   const scale = C.centerPeakScale * centerBrightnessScale;
   return (
     breath * scale * (C.volumetricBase + C.volumetricBreath + coreIntensity * C.volumetricCoreGain)
@@ -46,6 +47,7 @@ export function coreHotspotOpacity(
   coreIntensity: number,
   centerBrightnessScale: number,
 ): number {
+  'worklet';
   const scale = C.centerPeakScale * centerBrightnessScale;
   return breath * scale * C.hotspotWeightedSum * coreIntensity;
 }
@@ -55,21 +57,26 @@ export function coreSurfaceGleamOpacity(
   breath: number,
   centerBrightnessScale: number,
 ): number {
+  'worklet';
   return breath * C.surfaceGleamMax * centerBrightnessScale;
 }
 
 export function auraOuterOpacity(breath: number, auraIntensity: number): number {
+  'worklet';
   return A.outerBase * auraIntensity + breath * A.outerBreathGain * auraIntensity;
 }
 
 export function auraMidOpacity(breath: number, auraIntensity: number): number {
+  'worklet';
   return A.midBase * auraIntensity + breath * A.midBreathGain * auraIntensity;
 }
 
 export function auraGoldOpacity(breath: number, auraIntensity: number): number {
+  'worklet';
   return A.goldBase * auraIntensity + breath * A.goldBreathGain * auraIntensity;
 }
 
 export function coreRadianceOuterPulse(breath: number, auraIntensity: number): number {
+  'worklet';
   return A.coreRadianceOuterBase * auraIntensity + breath * A.coreRadianceOuterBreathGain * auraIntensity;
 }

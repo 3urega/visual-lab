@@ -10,7 +10,6 @@ import { getExperimentMetaById } from '@/core/experimentCatalog';
 import { loadExperiment } from '@/core/loadExperiment';
 import type { BuiltinPreset } from '@/core/presets';
 import { useCanvasKitReady } from '@/core/skia/canvasKitReady';
-import { useFrameMetrics } from '@/hooks/useFrameMetrics';
 import { theme } from '@/theme';
 
 function navigateToGallery() {
@@ -53,8 +52,8 @@ export default function ExperimentDetailScreen() {
     };
   }, [experimentId]);
 
-  const metrics = useFrameMetrics(
-    Boolean(experiment && parameters && layout.width > 0 && layout.height > 0),
+  const metricsActive = Boolean(
+    experiment && parameters && layout.width > 0 && layout.height > 0,
   );
 
   const handlePresetSelect = useCallback((preset: BuiltinPreset<Record<string, unknown>>) => {
@@ -138,7 +137,7 @@ export default function ExperimentDetailScreen() {
       </View>
 
       <PerformanceHud
-        metrics={metrics}
+        active={metricsActive}
         style={{ top: insets.top + theme.spacing.sm, right: theme.spacing.md }}
       />
 

@@ -19,6 +19,10 @@
 - `rendering/ChakraEnergyScene.tsx`
 - Shaders plasma/partículas con `primaryColor` / `goldColor`
 
+## Propuesto (2026-12-22)
+
+- **CMS-01 Chakra Motion System** — spec en [`docs/CHAKRA-MOTION-SYSTEM-01.md`](../CHAKRA-MOTION-SYSTEM-01.md), pendiente de aprobación. Primera iteración: `CMS-B0` (base Android).
+
 ## Siguiente
 
 Captura `CHAKRA-02-*` opcional · `npm run android` · Manipura cuando digáis.

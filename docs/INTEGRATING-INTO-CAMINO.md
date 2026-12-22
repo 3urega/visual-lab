@@ -35,14 +35,16 @@ Mapear presets del lab (`builtinPresets`) a objetos de props o a un `presetId` d
 
 ## Skia en Camino
 
-Hoy **`apps/mobile` no declara `@shopify/react-native-skia`**. Cualquier efecto shader del lab requiere:
+**`apps/mobile` ya incluye `@shopify/react-native-skia@2.14.0`** (alineado con Visual Lab). Existe un spike integrado en `visuals/chakra-energy/` (`ChakraEnergyVisual`), usado en Home y jornada. Sigue siendo obligatorio un **development build** (no asumir Expo Go para validación final).
+
+Para experimentos nuevos del lab, alinear deps:
 
 ```bash
-cd apps/mobile
-npx expo install @shopify/react-native-skia react-native-gesture-handler
+cd camino/apps/mobile
+npx expo install @shopify/react-native-skia react-native-reanimated react-native-worklets
 ```
 
-Development build obligatorio tras añadir Skia.
+La copia en Camino puede **divergir** del lab (calibración Home, capas omitidas); reconciliar antes de extraer CMS/chakra-motion. Ver [`CHAKRA-MOTION-SYSTEM-01.md`](./CHAKRA-MOTION-SYSTEM-01.md) §2.2.
 
 ## Verificación cruzada
 
@@ -51,7 +53,7 @@ Development build obligatorio tras añadir Skia.
 | Misma versión Expo/RN | `package.json` | `apps/mobile/package.json` |
 | SkSL compila | Sí en dispositivo | Repetir en dispositivo |
 | Assets en bundle | Metro `require` | Mismas rutas o mover a `assets/` mobile |
-| Rendimiento | HUD JS (orientativo) | Misma nota + percepción usuario |
+| Rendimiento | HUD JS + UI thread (orientativo) | Misma nota + percepción usuario |
 
 ## Documentación de producto
 

@@ -21,7 +21,7 @@ Leyenda **Android físico:** «Validado» solo tras prueba documentada en el `IN
 |---------|------------|--------------------------------------|
 | `expo` | ~58.1.2 | ~58.1.2 |
 | `react-native` | 0.88.2 | 0.88.2 |
-| `@shopify/react-native-skia` | 2.14.0 | **No instalado** — requerido al integrar shaders |
+| `@shopify/react-native-skia` | 2.14.0 | 2.14.0 (`apps/mobile`; spike `visuals/chakra-energy`) |
 | `react-native-reanimated` | 4.7.1 | 4.7.1 |
 | `react-native-worklets` | 0.13.0 | 0.13.0 |
 | `react-native-gesture-handler` | ~3.3.0 | (ver mobile al integrar gestos) |
